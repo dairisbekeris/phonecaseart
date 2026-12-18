@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhoneCaseArt Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#17201f;font-family:Arial,sans-serif}.top{background:#111817;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}.top b{font-size:21px}.wrap{max-width:1100px;margin:35px auto;padding:0 20px}.panel{background:white;border:1px solid #e2e5df;padding:25px;margin-bottom:20px}.login{max-width:420px;margin:10vh auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:12px;font-weight:bold;margin:0 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #d9ded6;background:white;margin-bottom:14px;font:inherit}textarea{min-height:80px}button{border:0;background:#17201f;color:white;padding:12px 18px;font-weight:bold;cursor:pointer}button.secondary{background:#e8ebe5;color:#17201f}button.danger{background:#8c3c35}.hidden{display:none}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e7e9e4;padding:14px 0}.row img{width:55px;height:65px;object-fit:cover;background:#eee}.rowinfo{flex:1}.row small{color:#69736e}.actions{display:flex;gap:8px}.notice{font-size:13px;color:#66716b;margin-top:12px}.pill{font-size:11px;background:#eef0eb;padding:5px 8px}@media(max-width:650px){.grid{grid-template-columns:1fr}.row{align-items:flex-start}.actions{flex-direction:column}}
+</style></head><body>
+<div class="top"><b>PhoneCaseArt / Admin</b><button id="logout" class="secondary hidden">Sign out</button></div>
+<div class="wrap">
+<section id="login" class="panel login"><h2>Admin sign in</h2><p class="notice">This area is private. Sign in with your administrator password.</p><form id="loginForm"><label>Admin password</label><input id="password" type="password" required autocomplete="current-password"><button>Sign in</button></form><p id="loginMsg" class="notice"></p></section>
+<section id="app" class="hidden">
+<div class="panel"><h2 id="formTitle">Add a product</h2><form id="productForm">
+<input id="id" type="hidden"><div class="grid">
+<div><label>Product name *</label><input id="name" required maxlength="100"></div>
+<div><label>Price (EUR) *</label><input id="price" type="number" min="0" step=".01" required></div>
+<div><label>Category</label><select id="category"><option>Animal Print</option><option>Nature</option><option>Abstract</option><option>Minimal</option><option>Retro</option><option>Art</option></select></div>
+<div><label>Phone models (comma-separated)</label><input id="models" placeholder="iPhone 16 Pro, Samsung S25"></div>
+<div><label>Case types (comma-separated)</label><input id="types" placeholder="Tough, Flexi, Snap"></div>
+<div><label>Product image (JPG, PNG, WebP; max 8 MB)</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<label>Description</label><textarea id="description"></textarea><p id="imageStatus" class="notice"></p><button id="save">Publish product</button> <button type="button" class="secondary" id="reset">Clear form</button>
+</form><p class="notice">Products are saved to Cloudflare D1. Images are stored in Cloudflare R2.</p></div>
+<div class="panel"><h2>Products</h2><div id="list">Loading…</div></div>
+</section></div>
+<script>
+const $=id=>document.getElementById(id);let imageKey="",imageUrl="";
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:opts.body instanceof FormData?opts.headers:{"Content-Type":"application/json",...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
+function showApp(){ $("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");load()}
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginMsg").textContent="Signing in…";try{await api("/api/auth",{method:"POST",body:JSON.stringify({password:$("password").value})});showApp()}catch(err){$("loginMsg").textContent=err.message}};
+$("logout").onclick=async()=>{await api("/api/auth",{method:"DELETE"});location.reload()};
+$("image").onchange=async()=>{const f=$("image").files[0];if(!f)return;$("imageStatus").textContent="Uploading image…";try{const fd=new FormData();fd.append("image",f);const d=await api("/api/upload",{method:"POST",body:fd});imageKey=d.key;imageUrl=d.url;$("imageStatus").textContent="Image uploaded."}catch(e){$("imageStatus").textContent=e.message}};
+$("productForm").onsubmit=async e=>{e.preventDefault();try{if($("image").files.length&&!imageKey)throw Error("Wait for image upload to finish.");const p={id:$("id").value,name:$("name").value,price:Number($("price").value),category:$("category").value,description:$("description").value,image_key:imageKey,image_url:imageUrl,device_models:$("models").value.split(",").map(x=>x.trim()).filter(Boolean),case_types:$("types").value.split(",").map(x=>x.trim()).filter(Boolean)};await api("/api/products",{method:p.id?"PUT":"POST",body:JSON.stringify(p)});reset();await load();alert("Product saved.")}catch(err){alert(err.message)}};
+$("reset").onclick=reset;function reset(){$("productForm").reset();$("id").value="";imageKey="";imageUrl="";$("imageStatus").textContent="";$("formTitle").textContent="Add a product";$("save").textContent="Publish product"}
+async function load(){try{const list=await api("/api/products?admin=1");$("list").innerHTML=list.length?list.map(p=>`<div class="row"><img src="${esc(p.image_url||"")}" alt=""><div class="rowinfo"><b>${esc(p.name)}</b><br><small>€${Number(p.price).toFixed(2)} · ${esc(p.category)} · ${(p.device_models||[]).length} models</small></div><div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">Edit</button><button class="danger" onclick="deleteProduct('${p.id}')">Delete</button></div></div>`).join(""):"<p>No products yet. Add your first design above.</p>";window.products=list}catch(e){$("list").textContent=e.message}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.editProduct=id=>{const p=window.products.find(x=>x.id===id);$("id").value=p.id;$("name").value=p.name;$("price").value=p.price;$("category").value=p.category;$("description").value=p.description||"";$("models").value=(p.device_models||[]).join(", ");$("types").value=(p.case_types||[]).join(", ");imageKey=p.image_key||"";imageUrl=p.image_url||"";$("formTitle").textContent="Edit product";$("save").textContent="Save changes";window.scrollTo({top:0,behavior:"smooth"})};
+window.deleteProduct=async id=>{if(!confirm("Remove this product from the store?"))return;try{await api("/api/products",{method:"DELETE",body:JSON.stringify({id})});load()}catch(e){alert(e.message)}};
+</script></body></html>
