@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover unique phone case designs at PhoneCaseArt. Creative cases for iPhone and Samsung.">
+<title>PhoneCaseArt — Cases Made to Stand Out</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;color:#171717;background:#fff}
+a{text-decoration:none;color:inherit}
+.topbar{background:#171717;color:#fff;text-align:center;padding:11px;font-size:12px;letter-spacing:1px}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#999}
+nav{display:flex;gap:30px;font-size:13px;font-weight:600}
+nav a:hover{color:#999}
+.icons{display:flex;gap:20px;font-size:20px}
+.hero{margin:25px 3%;min-height:510px;background:#171d20;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.hero-text{padding:60px 10%}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#c5a77b;margin-bottom:25px}
+.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.05;letter-spacing:-2px;margin-bottom:25px}
+.hero p{font-size:15px;line-height:1.8;color:#ccc;max-width:390px;margin-bottom:32px}
+.button{display:inline-block;background:white;color:#171717;padding:16px 27px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.button:hover{background:#c5a77b}
+.hero-image{height:510px;background:linear-gradient(135deg,#283b3c,#101819);display:flex;align-items:center;justify-content:center}
+.hero-image img{width:75%;height:85%;object-fit:contain}
+.section{padding:75px 6%}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading small{letter-spacing:3px;color:#999;font-size:10px}
+.section-heading h2{font-size:34px;margin-top:12px;letter-spacing:-1px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.category{height:300px;background:#eee;position:relative;overflow:hidden;display:flex;align-items:end;padding:25px;color:white}
+.category:nth-child(1){background:linear-gradient(145deg,#293b43,#101719)}
+.category:nth-child(2){background:linear-gradient(145deg,#806d5d,#30251f)}
+.category:nth-child(3){background:linear-gradient(145deg,#a5a09a,#444)}
+.category h3{font-size:23px}
+.category span{font-size:11px;display:block;margin-top:8px;letter-spacing:1px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product-image{height:330px;background:#f3f2ef;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.product:hover img{transform:scale(1.05)}
+.product-info{padding:17px 0}
+.product-info h3{font-size:15px;margin-bottom:8px}
+.product-info p{font-size:13px;color:#777}
+.product-info strong{display:block;margin-top:10px;font-size:15px}
+.center{text-align:center;margin-top:35px}
+.newsletter{background:#f4f3f0;padding:70px 20px;text-align:center}
+.newsletter h2{font-size:30px;margin-bottom:15px}
+.newsletter p{color:#777;font-size:14px;margin-bottom:25px}
+footer{background:#171717;color:white;padding:55px 6%;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer h3{margin-bottom:15px}
+footer p,footer a{color:#aaa;font-size:13px;line-height:2}
+@media(max-width:750px){
+header{padding:0 5%;height:70px}
+nav{display:none}
+.hero{grid-template-columns:1fr;margin:12px}
+.hero-text{padding:45px 8%}
+.hero-image{height:300px}
+.categories{grid-template-columns:1fr}
+.category{height:220px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.product-image{height:210px}
+.section{padding:50px 5%}
+.section-heading h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">FREE SHIPPING ON SELECTED ORDERS · DISCOVER YOUR STYLE</div>
+
+<header>
+<a href="#" class="logo">PhoneCase<span>Art</span></a>
+<nav>
+<a href="#home">HOME</a>
+<a href="#categories">COLLECTIONS</a>
+<a href="#products">SHOP ALL</a>
+<a href="#about">ABOUT</a>
+</nav>
+<div class="icons">
+<span>⌕</span>
+<span>♡</span>
+<span>🛍</span>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<div class="eyebrow">DESIGNED TO BE DIFFERENT</div>
+<h1>Your Phone.<br>Your Style.<br>Your Art.</h1>
+<p>Discover unique phone case designs inspired by art, nature and creativity. Make every detail yours.</p>
+<a href="#products" class="button">EXPLORE COLLECTION</a>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1603313011105-1f4f3e5e5e5d?auto=format&fit=crop&w=800&q=85" alt="Creative phone case">
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="section-heading">
+<small>FIND YOUR STYLE</small>
+<h2>Explore Collections</h2>
+</div>
+<div class="categories">
+<a class="category" href="#products"><div><h3>iPhone Cases</h3><span>EXPLORE COLLECTION →</span></div></a>
+<a class="category" href="#products"><div><h3>Samsung Cases</h3><span>EXPLORE COLLECTION →</span></div></a>
+<a class="category" href="#products"><div><h3>Art & Nature</h3><span>EXPLORE COLLECTION →</span></div></a>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="section-heading">
+<small>OUR SELECTION</small>
+<h2>Featured Designs</h2>
+</div>
+<div class="products">
+<div class="product">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=600&q=85" alt="Phone case design"></div>
+<div class="product-info"><h3>Minimal Collection</h3><p>Modern everyday style</p><strong>From €19.99</strong></div>
+</div>
+<div class="product">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=600&q=85" alt="Phone case design"></div>
+<div class="product-info"><h3>Creative Collection</h3><p>Art inspired designs</p><strong>From €19.99</strong></div>
+</div>
+<div class="product">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=85" alt="Phone case design"></div>
+<div class="product-info"><h3>Classic Collection</h3><p>Timeless design</p><strong>From €19.99</strong></div>
+</div>
+</div>
+<div class="center"><a href="#products" class="button" style="background:#171717;color:white">VIEW ALL DESIGNS</a></div>
+</section>
+
+<section class="newsletter" id="about">
+<h2>Art That Goes Everywhere.</h2>
+<p>Unique designs. Everyday protection. Your personal style.</p>
+<a href="#products" class="button" style="background:#171717;color:white">DISCOVER PHONECASEART</a>
+</section>
+
+<footer>
+<div><h3>PhoneCaseArt</h3><p>Creative phone cases for everyday expression.</p></div>
+<div><h3>Customer Care</h3><a href="#about">About Us</a><br><a href="#about">Shipping & Returns</a><br><a href="#about">Contact</a></div>
+<div><h3>Explore</h3><a href="#categories">Collections</a><br><a href="#products">Shop All</a></div>
+</footer>
+</body>
+</html>
+```
+:::
