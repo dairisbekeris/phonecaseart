@@ -72,7 +72,7 @@ async function load(){
                 €${Number(p.price).toFixed(2)} ·
                 ${esc(p.category)} ·
                 ${models.length} models ·
-                ${imgs.filter(x => x?.url).length} photos
+               ${Array.isArray(imgs) ? imgs.filter(x => x && x.url).length : 0} photos
               </small>
             </div>
             <div class="actions">
