@@ -1,4 +1,4 @@
-import {makeSession, cookie, json} from "../../shared/_shared.js";
+import {makeSession, cookie, json} from "../_shared.js";
 export async function onRequestPost({request, env}) {
   if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({error:"Admin secrets are not configured."},503);
   let body; try { body = await request.json(); } catch { return json({error:"Invalid request."},400); }
