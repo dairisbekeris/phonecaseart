@@ -17,7 +17,12 @@ export async function validSession(request, secret) {
   if (!token || !secret) return false;
   const [payload, sig] = token.split(".");
   if (!payload || !sig || await sign(payload,secret) !== sig) return false;
-  try { return JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/"))).exp > Date.now(); } catch { return false; }
+ try {
+  const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  return JSON.parse(atob(padded)).exp > Date.now();
+} catch {
+  return false;
 }
 export async function requireAdmin(request, env) {
   return await validSession(request, env.SESSION_SECRET);
