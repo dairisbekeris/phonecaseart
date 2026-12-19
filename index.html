@@ -184,8 +184,8 @@ async function loadProducts(){
 function add(id){
  const p=data.find(x=>String(x.id)===String(id));
  if(!p){toast("This product is not available. Please refresh the page.");return}
- const modelEl=document.getElementById("model-"+CSS.escape(String(id)));
- const caseEl=document.getElementById("case-"+CSS.escape(String(id)));
+const modelEl=document.getElementById("model-"+String(id));
+const caseEl=document.getElementById("case-"+String(id));
  const model=modelEl?.value||"";
  const caseType=caseEl?.value||"";
  if(productModels(p).length&&!model){toast("Please choose one phone model.");modelEl?.focus();return}
