@@ -1,4 +1,4 @@
-import {requireAdmin, json} from "../_shared.js";
+import {requireAdmin, json} from "../../shared/_shared.js";
 export async function onRequestPost({request,env}) {
   if (!await requireAdmin(request,env)) return json({error:"Unauthorized."},401);
   if (!env.IMAGES) return json({error:"Image storage is not configured."},503);
