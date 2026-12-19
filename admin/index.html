@@ -92,5 +92,5 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 window.editProduct=id=>{const p=window.products.find(x=>x.id===id);$('id').value=p.id;$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('description').value=p.description||'';selectedModels=new Set(p.device_models||[]);renderModels($('modelSearch').value);document.querySelectorAll('input[name="caseType"]').forEach(cb=>cb.checked=(p.case_types||[]).includes(cb.value));photos=p.images?.length?p.images.map(x=>({...x})):(p.image_url?[{key:p.image_key||'',url:p.image_url}]:[]);renderPhotos();$('imageStatus').textContent=`${photos.length} existing photo(s). Add more or remove any.`;$('formTitle').textContent='Edit product';$('save').textContent='Save changes';window.scrollTo({top:0,behavior:'smooth'})};
 window.deleteProduct=async id=>{if(!confirm('Remove this product from the store?'))return;try{await api('/api/products',{method:'DELETE',body:JSON.stringify({id})});load()}catch(e){alert(e.message)}};
 // Restore an existing login session when the admin page is reopened.
-api('/api/products?admin=1').then(()=>showApp()).catch(()=>{});
+api('/api/auth').then(()=>showApp()).catch(()=>{});
 </script></body></html>
