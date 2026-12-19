@@ -24,6 +24,8 @@ export async function validSession(request, secret) {
 } catch {
   return false;
 }
+}
+
 export async function requireAdmin(request, env) {
   return await validSession(request, env.SESSION_SECRET);
 }
