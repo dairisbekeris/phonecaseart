@@ -41,7 +41,7 @@ section.content{max-width:1380px;margin:auto;padding:78px 5.5%}.section-head{dis
 .visual.v6{background:linear-gradient(140deg,#e8e0cc,#c9c1a5)}.v6 .case{background:linear-gradient(150deg,#f0d9a8,#c18e50 55%,#65503a)}
 .visual.v7{background:linear-gradient(140deg,#dce5dc,#b8cbb9)}.v7 .case{background:linear-gradient(150deg,#d9e8d1,#7a9b70 55%,#344a3c)}
 .visual.v8{background:linear-gradient(140deg,#d9e0e5,#b6c3ce)}.v8 .case{background:linear-gradient(150deg,#d6e5f1,#718ba8 55%,#35445c)}
-.badge{position:absolute;top:12px;left:12px;background:white;padding:6px 8px;font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.visual .product-photo{width:100%;height:100%;object-fit:cover;display:block}.visual.has-photo{background:#f1f1ed}.visual.has-photo .badge{z-index:1}.product-options{display:grid;gap:7px;margin-top:10px}.product-options select{width:100%;padding:9px;border:1px solid #d6dad3;background:#fff;font-size:11px;color:#17201f}.badge{position:absolute;top:12px;left:12px;background:white;padding:6px 8px;font-size:9px;text-transform:uppercase;letter-spacing:1px}
 .info{padding:14px}.info h3{font-size:13px;margin:0 0 8px}.meta{display:flex;justify-content:space-between;font-size:12px}.add{margin-top:12px;width:100%;padding:11px;background:white;border:1px solid #d6dad3;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.add:hover{background:#17201f;color:white}
 .story{background:#e9e9e1;display:grid;grid-template-columns:1fr 1fr}.story-art{min-height:330px;background:linear-gradient(135deg,#d5ded5,#9aafa3);display:grid;place-items:center}.story-copy{padding:55px 10%;display:flex;flex-direction:column;justify-content:center}.story-copy h2{font-size:34px;letter-spacing:-1px}.story-copy p{font-size:13px;line-height:1.8;color:#606b65}
 .newsletter{background:#111817;color:white;text-align:center;padding:65px 20px}.newsletter h2{font-size:30px}.newsletter p{font-size:13px;color:#c1cac5}.newsletter form{display:flex;max-width:440px;margin:25px auto}.newsletter input{flex:1;min-width:0;padding:14px;border:0}.newsletter button{border:0;background:var(--gold);padding:0 18px;font-size:10px;font-weight:bold;text-transform:uppercase}
@@ -65,29 +65,61 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 <a class="category" href="#shop" onclick="filterBy('Minimal')"><div><h3>Minimal & Modern</h3><span>Explore designs →</span></div></a></div></section>
 <section class="content" id="shop" style="padding-top:20px"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Find your new favourite</h2></div><p class="muted">Fresh looks for everyday life.</p></div>
 <div class="toolbar"><div class="filters"><button class="filter active" data-f="All" onclick="filterBy('All')">All designs</button><button class="filter" data-f="Nature" onclick="filterBy('Nature')">Nature</button><button class="filter" data-f="Abstract" onclick="filterBy('Abstract')">Abstract</button><button class="filter" data-f="Minimal" onclick="filterBy('Minimal')">Minimal</button></div><div class="search"><input id="search" placeholder="Search designs…" oninput="render()"><select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
-<div class="products" id="products"></div><p class="muted">Preview designs are illustrative placeholders. Replace them with your actual product photographs, prices, phone model options and fulfilment details before launch.</p></section>
+<div class="products" id="products"><p class="muted">Loading the latest designs…</p></div><p class="muted" id="catalogStatus">Showing products published in the PhoneCaseArt admin panel.</p></section>
 <section class="story" id="about"><div class="story-art"><div class="phone">MAKE<br>IT<br>YOURS</div></div><div class="story-copy"><div class="eyebrow">The PhoneCaseArt idea</div><h2>Everyday essentials.<br>Personal expression.</h2><p>We believe the things you carry every day should feel like you. PhoneCaseArt brings together creative designs, expressive colour and practical protection — so your phone can be part of your style.</p><a href="#shop" class="btn">Discover the collection</a></div></section>
 <section class="newsletter"><h2>A little inspiration in your inbox.</h2><p>Be first to hear about new designs and special offers.</p><form onsubmit="event.preventDefault();toast('Newsletter signup is a demo. Connect an email service to activate it.');"><input type="email" placeholder="Your email address" required><button>Sign me up</button></form></section></main>
-<footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a><a href="/admin/">Admin sign in</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
+<footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
 <div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="cart" id="cart"><div class="carthead"><h3>Your bag (<span id="cartn">0</span>)</h3><button onclick="closeCart()">×</button></div><div class="cartitems" id="cartitems"><p class="muted">Your bag is currently empty.</p></div><div class="cartbottom"><div class="total"><span>Subtotal</span><span id="subtotal">€0.00</span></div><button class="btn" style="width:100%" onclick="toast('Checkout is not active yet — payment setup is required.')">Continue to checkout</button><p class="note">Checkout is not connected yet. A payment provider and shipping configuration must be added before accepting orders.</p></div></aside><div class="toast" id="toast"></div>
 <script>
-const data=[
-[1,"Botanical Daydream","Nature",24.95,"Bestseller","","BLOOM"],
-[2,"Desert Sunset","Abstract",24.95,"New","v2","SUN"],
-[3,"Ocean Form","Nature",24.95,"","v3","FLOW"],
-[4,"Retro Rhythm","Abstract",22.95,"","","RETRO"],
-[5,"Soft Expression","Minimal",22.95,"New","v5","SOFT"],
-[6,"Golden Hour","Abstract",24.95,"","v6","GLOW"],
-[7,"Wild Garden","Nature",24.95,"","v7","WILD"],
-[8,"Blue Horizon","Minimal",22.95,"","v8","CALM"]];
-let active="All",cart=[];
-function render(){let q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("sort").value;let a=data.filter(p=>(active==="All"||p[2]===active)&&(p[1].toLowerCase().includes(q)||p[2].toLowerCase().includes(q)));if(s==="low")a.sort((x,y)=>x[3]-y[3]);if(s==="high")a.sort((x,y)=>y[3]-x[3]);document.getElementById("products").innerHTML=a.map(p=>`<article class="card"><div class="visual ${p[5]}"><div class="case">${p[6]}</div>${p[4]?`<span class="badge">${p[4]}</span>`:""}</div><div class="info"><h3>${p[1]}</h3><div class="meta"><span class="muted">${p[2]} · Phone case</span><b>€${p[3].toFixed(2)}</b></div><button class="add" onclick="add(${p[0]})">Add to bag</button></div></article>`).join("")||'<p class="muted">No designs found.</p>'}
+let data=[],active="All",cart=[],timer;
+const money=n=>"€"+Number(n||0).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseArray(v){if(Array.isArray(v))return v;if(typeof v==="string"){try{const a=JSON.parse(v);return Array.isArray(a)?a:[]}catch{return []}}return []}
+function productImages(p){let a=parseArray(p.images);if(!a.length&&p.image_url)a=[{url:p.image_url}];return a.filter(x=>x&&x.url)}
+function productModels(p){return parseArray(p.device_models)}
+function productCases(p){return parseArray(p.case_types)}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("sort").value;
+ let a=data.filter(p=>(active==="All"||p.category===active)&&(`${p.name} ${p.category} ${p.description||""}`).toLowerCase().includes(q));
+ if(s==="low")a.sort((x,y)=>Number(x.price)-Number(y.price));
+ if(s==="high")a.sort((x,y)=>Number(y.price)-Number(x.price));
+ document.getElementById("products").innerHTML=a.map(p=>{
+  const imgs=productImages(p),models=productModels(p),cases=productCases(p);
+  const photo=imgs[0]?.url;
+  const modelSelect=models.length?`<select id="model-${esc(p.id)}" aria-label="Choose phone model"><option value="">Choose phone model</option>${models.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
+  const caseSelect=cases.length?`<select id="case-${esc(p.id)}" aria-label="Choose case type"><option value="">Choose case type</option>${cases.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
+  return `<article class="card"><div class="visual ${photo?"has-photo":""}">${photo?`<img class="product-photo" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="case">PHONE<br>CASE</div>`}<span class="badge">${esc(p.category||"Design")}</span></div><div class="info"><h3>${esc(p.name)}</h3><div class="meta"><span class="muted">${imgs.length} photo${imgs.length===1?"":"s"}</span><b>${money(p.price)}</b></div>${p.description?`<p class="muted" style="font-size:11px;line-height:1.5">${esc(p.description)}</p>`:""}${modelSelect||caseSelect?`<div class="product-options">${modelSelect}${caseSelect}</div>`:""}<button class="add" onclick="add('${esc(p.id)}')">Add to bag</button></div></article>`;
+ }).join("")||'<p class="muted">No products available in this collection yet.</p>';
+}
 function filterBy(f){active=f;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.f===f));render()}
-function add(id){let p=data.find(x=>x[0]===id),i=cart.find(x=>x.id===id);if(i)i.qty++;else cart.push({id,name:p[1],price:p[3],qty:1});update();toast(p[1]+" added to your bag.")}
-function update(){let n=cart.reduce((s,x)=>s+x.qty,0),v=cart.reduce((s,x)=>s+x.qty*x.price,0);document.getElementById("count").textContent=n;document.getElementById("cartn").textContent=n;document.getElementById("subtotal").textContent="€"+v.toFixed(2);document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartitem"><div><b>${x.name}</b><br><span class="muted">Qty: ${x.qty}</span></div><div>€${(x.price*x.qty).toFixed(2)}<br><button onclick="removeItem(${x.id})">Remove</button></div></div>`).join(""):'<p class="muted">Your bag is currently empty.</p>'}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);update()}
+async function loadProducts(){
+ const box=document.getElementById("products"),status=document.getElementById("catalogStatus");
+ try{
+  const r=await fetch("/api/products",{headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!r.ok)throw new Error("The product catalogue is temporarily unavailable.");
+  const result=await r.json();data=Array.isArray(result)?result:[];
+  render();
+  if(status)status.textContent=data.length?`${data.length} design${data.length===1?"":"s"} available — updated from the admin panel.`:"New designs are coming soon.";
+ }catch(e){box.innerHTML='<p class="muted">We could not load the collection right now. Please try again shortly.</p>';if(status)status.textContent="";}
+}
+function add(id){
+ const p=data.find(x=>String(x.id)===String(id));if(!p)return;
+ const model=document.getElementById("model-"+CSS.escape(String(id)))?.value||"";
+ const caseType=document.getElementById("case-"+CSS.escape(String(id)))?.value||"";
+ if(productModels(p).length&&!model){toast("Please choose your phone model first.");return}
+ if(productCases(p).length&&!caseType){toast("Please choose a case type first.");return}
+ const key=[id,model,caseType].join("|"),item=cart.find(x=>x.key===key);
+ if(item)item.qty++;else cart.push({key,id,name:p.name,price:Number(p.price),model,caseType,qty:1});
+ update();toast(p.name+" added to your bag.");
+}
+function update(){
+ const n=cart.reduce((s,x)=>s+x.qty,0),v=cart.reduce((s,x)=>s+x.qty*x.price,0);
+ document.getElementById("count").textContent=n;document.getElementById("cartn").textContent=n;document.getElementById("subtotal").textContent=money(v);
+ document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartitem"><div><b>${esc(x.name)}</b><br><span class="muted">${x.model?esc(x.model):""}${x.caseType?(x.model?" · ":"")+esc(x.caseType):""}<br>Qty: ${x.qty}</span></div><div>${money(x.price*x.qty)}<br><button onclick="removeItem('${esc(x.key)}')">Remove</button></div></div>`).join(""):'<p class="muted">Your bag is currently empty.</p>';
+}
+function removeItem(key){cart=cart.filter(x=>x.key!==key);update()}
 function openCart(){document.getElementById("overlay").classList.add("open");document.getElementById("cart").classList.add("open")}
 function closeCart(){document.getElementById("overlay").classList.remove("open");document.getElementById("cart").classList.remove("open")}
-let timer;function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),2500)}
-document.getElementById("year").textContent=new Date().getFullYear();render();
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),2500)}
+document.getElementById("year").textContent=new Date().getFullYear();loadProducts();
 </script></body></html>
