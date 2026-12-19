@@ -11,6 +11,13 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit;cursor:poi
 header{height:78px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;position:sticky;top:0;z-index:10}
 .logo{font-size:25px;font-weight:800;letter-spacing:-1.4px}.logo span{color:#9a9f9b}
 nav{display:flex;gap:32px;font-size:11px;font-weight:bold;letter-spacing:.8px}nav a:hover{color:#9b7850}
+.cart-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.cart-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cart-trigger .count{top:-7px;right:-9px}
+.cartitem{align-items:center}
+.cartitem .item-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
+.cartitem .item-controls button{border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);width:25px;height:25px;padding:0}
+.cartitem .item-controls .remove{width:auto;border:0;text-decoration:underline;color:#8a5d50}
 .actions{display:flex;gap:15px}.actions button{border:0;background:none;font-size:19px;position:relative}
 .count{position:absolute;top:-5px;right:-8px;background:#17201f;color:white;border-radius:50%;font-size:9px;padding:3px 5px}
 .hero{margin:28px auto 0;width:calc(100% - 64px);max-width:1450px;min-height:510px;background:#111817;color:white;display:grid;grid-template-columns:1fr 1fr}
@@ -42,11 +49,28 @@ section.content{max-width:1380px;margin:auto;padding:78px 5.5%}.section-head{dis
 .visual.v7{background:linear-gradient(140deg,#dce5dc,#b8cbb9)}.v7 .case{background:linear-gradient(150deg,#d9e8d1,#7a9b70 55%,#344a3c)}
 .visual.v8{background:linear-gradient(140deg,#d9e0e5,#b6c3ce)}.v8 .case{background:linear-gradient(150deg,#d6e5f1,#718ba8 55%,#35445c)}
 .visual .product-photo{width:100%;height:100%;object-fit:cover;display:block}.visual.has-photo{background:#f1f1ed}.visual.has-photo .badge{z-index:1}.product-options{display:grid;gap:7px;margin-top:10px}.product-options select{width:100%;padding:9px;border:1px solid #d6dad3;background:#fff;font-size:11px;color:#17201f}.badge{position:absolute;top:12px;left:12px;background:white;padding:6px 8px;font-size:9px;text-transform:uppercase;letter-spacing:1px}
-.info{padding:14px}.info h3{font-size:13px;margin:0 0 8px}.meta{display:flex;justify-content:space-between;font-size:12px}.add{margin-top:12px;width:100%;padding:11px;background:white;border:1px solid #d6dad3;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.add:hover{background:#17201f;color:white}
+.view-photos{border:0;background:none;padding:0;color:#17201f;text-decoration:underline;font-size:11px;cursor:pointer}.info{padding:14px}.info h3{font-size:13px;margin:0 0 8px}.meta{display:flex;justify-content:space-between;font-size:12px}.add{margin-top:12px;width:100%;padding:11px;background:white;border:1px solid #d6dad3;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.add:hover{background:#17201f;color:white}
 .story{background:#e9e9e1;display:grid;grid-template-columns:1fr 1fr}.story-art{min-height:330px;background:linear-gradient(135deg,#d5ded5,#9aafa3);display:grid;place-items:center}.story-copy{padding:55px 10%;display:flex;flex-direction:column;justify-content:center}.story-copy h2{font-size:34px;letter-spacing:-1px}.story-copy p{font-size:13px;line-height:1.8;color:#606b65}
 .newsletter{background:#111817;color:white;text-align:center;padding:65px 20px}.newsletter h2{font-size:30px}.newsletter p{font-size:13px;color:#c1cac5}.newsletter form{display:flex;max-width:440px;margin:25px auto}.newsletter input{flex:1;min-width:0;padding:14px;border:0}.newsletter button{border:0;background:var(--gold);padding:0 18px;font-size:10px;font-weight:bold;text-transform:uppercase}
 footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footgrid h4{font-size:11px;text-transform:uppercase;letter-spacing:1px}.footgrid p,.footgrid a{font-size:12px;color:#69736e;line-height:1.8}.footgrid a{display:block;margin:8px 0}.copyright{max-width:1380px;margin:28px auto 0;padding-top:17px;border-top:1px solid var(--line);font-size:10px;color:#8a928d}
 .overlay{display:none;position:fixed;inset:0;background:#10181780;z-index:20}.overlay.open{display:block}.cart{position:fixed;right:0;top:0;height:100%;width:min(410px,100%);background:white;z-index:21;transform:translateX(100%);transition:.25s;padding:23px;display:flex;flex-direction:column}.cart.open{transform:translateX(0)}.carthead{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}.carthead h3{margin:0}.carthead button{border:0;background:none;font-size:24px}.cartitems{flex:1;overflow:auto}.cartitem{padding:14px 0;border-bottom:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;gap:10px}.cartitem button{border:0;background:none;text-decoration:underline;color:#8a5d50}.cartbottom{border-top:1px solid var(--line);padding-top:15px}.total{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:14px}.note{font-size:11px;line-height:1.6;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#111817;color:white;padding:13px 18px;font-size:12px;opacity:0;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.photo-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.photo-open img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-open:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.photo-count{position:absolute;right:10px;bottom:10px;background:#111817d9;color:#fff;padding:6px 9px;font-size:10px;z-index:2;letter-spacing:.3px}
+.gallery-modal{display:none;position:fixed;inset:0;background:#101817ed;z-index:50;align-items:center;justify-content:center;padding:24px}
+.gallery-modal.open{display:flex}
+.gallery-box{position:relative;width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gallery-main{max-width:100%;max-height:72vh;object-fit:contain;background:#fff}
+.gallery-close,.gallery-prev,.gallery-next{position:absolute;border:0;background:#fff;color:#17201f;width:42px;height:42px;border-radius:50%;font-size:25px;cursor:pointer}
+.gallery-close{right:0;top:-48px}.gallery-prev{left:8px;top:45%}.gallery-next{right:8px;top:45%}
+.gallery-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gallery-thumbs button{width:58px;height:64px;padding:2px;border:2px solid transparent;background:#fff;cursor:pointer}
+.gallery-thumbs button.active{border-color:var(--gold)}
+.gallery-thumbs img{width:100%;height:100%;object-fit:cover}
+.gallery-label{color:white;font-size:12px}
+
 .mobilemenu{display:none}
 @media(max-width:850px){nav{gap:15px}.products{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){header{height:66px;padding:0 5%}nav{display:none}.mobilemenu{display:block}.hero{width:100%;margin:0;grid-template-columns:1fr}.hero-copy{padding:52px 8%}.hero-art{min-height:300px}.trust{gap:15px;font-size:9px}.content{padding:55px 5%}.section-head{display:block}.categories{grid-template-columns:1fr}.category{height:205px}.toolbar{display:block}.search{margin-top:12px}.search input,.search select{width:50%;min-width:0}.visual{height:215px}.visual .case{transform:scale(.82)}.story{grid-template-columns:1fr}.story-copy{padding:40px 8%}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
@@ -55,7 +79,9 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 <div class="announcement">Free shipping on selected orders · Discover your style</div>
 <header><a class="logo" href="#home">PhoneCase<span>Art</span></a>
 <nav><a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#shop">SHOP ALL</a><a href="#about">ABOUT</a></nav>
-<div class="actions"><button aria-label="Search" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="Wishlist" onclick="toast('Wishlist feature can be connected in the next stage.')">♡</button><button aria-label="Cart" onclick="openCart()">♧<span class="count" id="count">0</span></button></div></header>
+<div class="actions"><button aria-label="Search" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="Wishlist" onclick="toast('Wishlist feature can be connected in the next stage.')">♡</button><button class="cart-trigger" aria-label="Open shopping bag" onclick="openCart()">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+<span class="count" id="count">0</span></button></div></header>
 <main id="home">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">Designed to be different</div><h1>Your Phone.<br>Your Style.<br>Your Art.</h1><p>Discover distinctive phone case designs inspired by art, nature and creativity. Make every detail yours.</p><a class="btn light" href="#shop">Explore collection</a></div><div class="hero-art"><div class="phone">ART<br>IS<br>YOU</div></div></section>
 <div class="trust"><span>✦ Art-inspired designs</span><span>✦ Made for your model</span><span>✦ Worldwide delivery</span></div>
@@ -69,9 +95,26 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 <section class="story" id="about"><div class="story-art"><div class="phone">MAKE<br>IT<br>YOURS</div></div><div class="story-copy"><div class="eyebrow">The PhoneCaseArt idea</div><h2>Everyday essentials.<br>Personal expression.</h2><p>We believe the things you carry every day should feel like you. PhoneCaseArt brings together creative designs, expressive colour and practical protection — so your phone can be part of your style.</p><a href="#shop" class="btn">Discover the collection</a></div></section>
 <section class="newsletter"><h2>A little inspiration in your inbox.</h2><p>Be first to hear about new designs and special offers.</p><form onsubmit="event.preventDefault();toast('Newsletter signup is a demo. Connect an email service to activate it.');"><input type="email" placeholder="Your email address" required><button>Sign me up</button></form></section></main>
 <footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
+<div class="gallery-modal" id="galleryModal" onclick="if(event.target===this)closeGallery()">
+ <div class="gallery-box">
+  <button class="gallery-close" type="button" aria-label="Close photos" onclick="closeGallery()">×</button>
+  <button class="gallery-prev" type="button" aria-label="Previous photo" onclick="galleryStep(-1)">‹</button>
+  <img class="gallery-main" id="galleryMain" src="" alt="Product photo">
+  <button class="gallery-next" type="button" aria-label="Next photo" onclick="galleryStep(1)">›</button>
+  <div class="gallery-label" id="galleryLabel"></div>
+  <div class="gallery-thumbs" id="galleryThumbs"></div>
+ </div>
+</div>
 <div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="cart" id="cart"><div class="carthead"><h3>Your bag (<span id="cartn">0</span>)</h3><button onclick="closeCart()">×</button></div><div class="cartitems" id="cartitems"><p class="muted">Your bag is currently empty.</p></div><div class="cartbottom"><div class="total"><span>Subtotal</span><span id="subtotal">€0.00</span></div><button class="btn" style="width:100%" onclick="toast('Checkout is not active yet — payment setup is required.')">Continue to checkout</button><p class="note">Checkout is not connected yet. A payment provider and shipping configuration must be added before accepting orders.</p></div></aside><div class="toast" id="toast"></div>
 <script>
-let data=[],active="All",cart=[],timer;
+let data=[],active="All",cart=loadCart(),timer;
+function loadCart(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("phonecaseart_cart")||"[]");
+  return Array.isArray(saved)?saved.filter(x=>x&&x.key&&x.id&&Number(x.price)>=0&&Number(x.qty)>0):[];
+ }catch{return []}
+}
+function saveCart(){try{localStorage.setItem("phonecaseart_cart",JSON.stringify(cart));}catch(e){}}
 const money=n=>"€"+Number(n||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function parseArray(v){if(Array.isArray(v))return v;if(typeof v==="string"){try{const a=JSON.parse(v);return Array.isArray(a)?a:[]}catch{return []}}return []}
@@ -88,9 +131,45 @@ function render(){
   const photo=imgs[0]?.url;
   const modelSelect=models.length?`<select id="model-${esc(p.id)}" aria-label="Choose phone model"><option value="">Choose phone model</option>${models.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
   const caseSelect=cases.length?`<select id="case-${esc(p.id)}" aria-label="Choose case type"><option value="">Choose case type</option>${cases.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
-  return `<article class="card"><div class="visual ${photo?"has-photo":""}">${photo?`<img class="product-photo" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="case">PHONE<br>CASE</div>`}<span class="badge">${esc(p.category||"Design")}</span></div><div class="info"><h3>${esc(p.name)}</h3><div class="meta"><span class="muted">${imgs.length} photo${imgs.length===1?"":"s"}</span><b>${money(p.price)}</b></div>${p.description?`<p class="muted" style="font-size:11px;line-height:1.5">${esc(p.description)}</p>`:""}${modelSelect||caseSelect?`<div class="product-options">${modelSelect}${caseSelect}</div>`:""}<button class="add" onclick="add('${esc(p.id)}')">Add to bag</button></div></article>`;
+  return `<article class="card"><div class="visual ${photo?"has-photo":""}">${photo?`<button class="photo-open" type="button" aria-label="View photos of ${esc(p.name)}" onclick="openGallery('${esc(p.id)}',0)"><img class="product-photo" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy">${imgs.length>1?`<span class="photo-count">View all ${imgs.length} photos ↗</span>`:"<span class=\"photo-count\">View photo ↗</span>"}</button>`:`<div class="case">PHONE<br>CASE</div>`}<span class="badge">${esc(p.category||"Design")}</span></div><div class="info"><h3>${esc(p.name)}</h3><div class="meta"><span class="muted">${imgs.length} photo${imgs.length===1?"":"s"}${imgs.length?` · <button type="button" class="view-photos" onclick="openGallery('${esc(p.id)}',0)">View photos</button>`:""}</span><b>${money(p.price)}</b></div>${p.description?`<p class="muted" style="font-size:11px;line-height:1.5">${esc(p.description)}</p>`:""}${modelSelect||caseSelect?`<div class="product-options">${modelSelect}${caseSelect}</div>`:""}<button class="add" onclick="add('${esc(p.id)}')">Add to bag</button></div></article>`;
  }).join("")||'<p class="muted">No products available in this collection yet.</p>';
 }
+let galleryProduct=null,galleryIndex=0;
+function openGallery(id,index=0){
+ galleryProduct=data.find(p=>String(p.id)===String(id));
+ if(!galleryProduct)return;
+ const imgs=productImages(galleryProduct);
+ if(!imgs.length)return;
+ galleryIndex=Math.max(0,Math.min(index,imgs.length-1));
+ renderGallery();
+ document.getElementById("galleryModal").classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function renderGallery(){
+ const imgs=productImages(galleryProduct);
+ if(!imgs.length)return;
+ document.getElementById("galleryMain").src=imgs[galleryIndex].url;
+ document.getElementById("galleryMain").alt=(galleryProduct.name||"Product")+" — photo "+(galleryIndex+1);
+ document.getElementById("galleryLabel").textContent=(galleryProduct.name||"Product")+" · "+(galleryIndex+1)+" of "+imgs.length;
+ document.getElementById("galleryThumbs").innerHTML=imgs.map((im,i)=>`<button type="button" class="${i===galleryIndex?"active":""}" aria-label="Show photo ${i+1}" onclick="galleryIndex=${i};renderGallery()"><img src="${esc(im.url)}" alt=""></button>`).join("");
+ document.querySelector(".gallery-prev").style.display=imgs.length>1?"block":"none";
+ document.querySelector(".gallery-next").style.display=imgs.length>1?"block":"none";
+}
+function galleryStep(delta){
+ const imgs=productImages(galleryProduct);if(!imgs.length)return;
+ galleryIndex=(galleryIndex+delta+imgs.length)%imgs.length;renderGallery();
+}
+function closeGallery(){
+ document.getElementById("galleryModal").classList.remove("open");
+ document.body.style.overflow="";
+ galleryProduct=null;
+}
+document.addEventListener("keydown",e=>{
+ if(!document.getElementById("galleryModal")?.classList.contains("open"))return;
+ if(e.key==="Escape")closeGallery();
+ if(e.key==="ArrowRight")galleryStep(1);
+ if(e.key==="ArrowLeft")galleryStep(-1);
+});
 function filterBy(f){active=f;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.f===f));render()}
 async function loadProducts(){
  const box=document.getElementById("products"),status=document.getElementById("catalogStatus");
@@ -103,23 +182,51 @@ async function loadProducts(){
  }catch(e){box.innerHTML='<p class="muted">We could not load the collection right now. Please try again shortly.</p>';if(status)status.textContent="";}
 }
 function add(id){
- const p=data.find(x=>String(x.id)===String(id));if(!p)return;
- const model=document.getElementById("model-"+CSS.escape(String(id)))?.value||"";
- const caseType=document.getElementById("case-"+CSS.escape(String(id)))?.value||"";
- if(productModels(p).length&&!model){toast("Please choose your phone model first.");return}
- if(productCases(p).length&&!caseType){toast("Please choose a case type first.");return}
- const key=[id,model,caseType].join("|"),item=cart.find(x=>x.key===key);
- if(item)item.qty++;else cart.push({key,id,name:p.name,price:Number(p.price),model,caseType,qty:1});
- update();toast(p.name+" added to your bag.");
+ const p=data.find(x=>String(x.id)===String(id));
+ if(!p){toast("This product is not available. Please refresh the page.");return}
+ const modelEl=document.getElementById("model-"+CSS.escape(String(id)));
+ const caseEl=document.getElementById("case-"+CSS.escape(String(id)));
+ const model=modelEl?.value||"";
+ const caseType=caseEl?.value||"";
+ if(productModels(p).length&&!model){toast("Please choose one phone model.");modelEl?.focus();return}
+ if(productCases(p).length&&!caseType){toast("Please choose one case type.");caseEl?.focus();return}
+ const key=[String(id),model,caseType].join("|");
+ const item=cart.find(x=>x.key===key);
+ if(item)item.qty+=1;
+ else cart.push({key,id:String(id),name:p.name,price:Number(p.price),model,caseType,qty:1,image:productImages(p)[0]?.url||""});
+ saveCart();update();toast("Added to bag");openCart();
 }
 function update(){
- const n=cart.reduce((s,x)=>s+x.qty,0),v=cart.reduce((s,x)=>s+x.qty*x.price,0);
- document.getElementById("count").textContent=n;document.getElementById("cartn").textContent=n;document.getElementById("subtotal").textContent=money(v);
- document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartitem"><div><b>${esc(x.name)}</b><br><span class="muted">${x.model?esc(x.model):""}${x.caseType?(x.model?" · ":"")+esc(x.caseType):""}<br>Qty: ${x.qty}</span></div><div>${money(x.price*x.qty)}<br><button onclick="removeItem('${esc(x.key)}')">Remove</button></div></div>`).join(""):'<p class="muted">Your bag is currently empty.</p>';
+ const n=cart.reduce((s,x)=>s+Number(x.qty||0),0);
+ const v=cart.reduce((s,x)=>s+Number(x.qty||0)*Number(x.price||0),0);
+ document.getElementById("count").textContent=n;
+ document.getElementById("cartn").textContent=n;
+ document.getElementById("subtotal").textContent=money(v);
+ document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`
+ <div class="cartitem">
+  ${x.image?`<img src="${esc(x.image)}" alt="" style="width:58px;height:68px;object-fit:cover">`:""}
+  <div style="flex:1">
+   <b>${esc(x.name)}</b><br>
+   <span class="muted">${esc(x.model||"")}${x.caseType?(x.model?" · ":"")+esc(x.caseType):""}</span>
+   <div class="item-controls">
+    <button aria-label="Decrease quantity" onclick="changeQty('${esc(x.key)}',-1)">−</button>
+    <span>${Number(x.qty)}</span>
+    <button aria-label="Increase quantity" onclick="changeQty('${esc(x.key)}',1)">+</button>
+    <button class="remove" onclick="removeItem('${esc(x.key)}')">Remove</button>
+   </div>
+  </div>
+  <b>${money(Number(x.price)*Number(x.qty))}</b>
+ </div>`).join(""):'<p class="muted">Your bag is currently empty.</p>';
 }
-function removeItem(key){cart=cart.filter(x=>x.key!==key);update()}
+function changeQty(key,delta){
+ const item=cart.find(x=>x.key===key);if(!item)return;
+ item.qty=Number(item.qty)+delta;
+ if(item.qty<=0)cart=cart.filter(x=>x.key!==key);
+ saveCart();update();
+}
+function removeItem(key){cart=cart.filter(x=>x.key!==key);saveCart();update()}
 function openCart(){document.getElementById("overlay").classList.add("open");document.getElementById("cart").classList.add("open")}
 function closeCart(){document.getElementById("overlay").classList.remove("open");document.getElementById("cart").classList.remove("open")}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),2500)}
-document.getElementById("year").textContent=new Date().getFullYear();loadProducts();
+document.getElementById("year").textContent=new Date().getFullYear();update();loadProducts();
 </script></body></html>
