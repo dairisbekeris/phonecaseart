@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhoneCaseArt Admin</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#17201f;font-family:Arial,sans-serif}.top{background:#111817;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}.top b{font-size:21px}.wrap{max-width:1180px;margin:35px auto;padding:0 20px}.panel{background:white;border:1px solid #e2e5df;padding:25px;margin-bottom:20px}.login{max-width:420px;margin:10vh auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;font-weight:bold;margin:0 0 7px}input,textarea,select{width:100%;padding:12px;border:1px solid #d9ded6;background:white;margin-bottom:14px;font:inherit}textarea{min-height:80px}button{border:0;background:#17201f;color:white;padding:12px 18px;font-weight:bold;cursor:pointer}button.secondary{background:#e8ebe5;color:#17201f}button.danger{background:#8c3c35}.hidden{display:none}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e7e9e4;padding:14px 0}.row img{width:65px;height:75px;object-fit:cover;background:#eee}.rowinfo{flex:1}.row small,.notice{color:#69736e}.actions{display:flex;gap:8px}.notice{font-size:13px;margin-top:12px}.models{border:1px solid #d9ded6;padding:14px;margin-bottom:14px}.model-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.model-tools input{flex:1;min-width:190px;margin:0}.model-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.brand{border:1px solid #e1e5de;padding:12px}.brand-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin-bottom:10px}.brand-head button{padding:6px 9px;font-size:11px}.model-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.model-list label{font-weight:normal;font-size:13px;display:flex;gap:7px;align-items:center;margin:0}.model-list input{width:auto;margin:0}.selected-count{font-size:13px;font-weight:bold;margin-top:10px}.photos{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.photo{position:relative;width:105px;height:120px;border:1px solid #ddd;padding:4px}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;top:3px;right:3px;padding:4px 7px;background:#8c3c35}.photo span{position:absolute;bottom:4px;left:4px;background:#111;color:#fff;font-size:10px;padding:3px 5px}.progress{font-size:13px;color:#52635b;margin:8px 0}.muted{color:#69736e;font-size:13px}@media(max-width:850px){.model-groups{grid-template-columns:1fr 1fr}}@media(max-width:650px){.grid,.model-groups{grid-template-columns:1fr}.row{align-items:flex-start}.actions{flex-direction:column}}
+
+#shippingPanel{margin-top:20px}#shippingPanel h3{margin-top:28px}.shipping-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.shipping-table th,.shipping-table td{text-align:left;padding:10px;border-bottom:1px solid #e7e9e4}.shipping-table th{background:#f4f5f1}.shipping-status{font-weight:bold}.shipping-status.off{color:#8c3c35}.shipping-actions{display:flex;gap:6px;flex-wrap:wrap}.shipping-actions button{padding:7px 10px;font-size:12px}@media(max-width:650px){.shipping-table{font-size:12px}.shipping-table th,.shipping-table td{padding:7px}}
 </style></head><body>
 <div class="top"><b>PhoneCaseArt / Admin</b><button id="logout" class="secondary hidden">Sign out</button></div>
 <div class="wrap">
@@ -14,9 +16,29 @@
 <label>Compatible phone models — choose as many as you need</label>
 <div class="models"><div class="model-tools"><input id="modelSearch" type="search" placeholder="Search phone models…"><button type="button" class="secondary" id="clearModels">Clear selection</button><button type="button" class="secondary" id="selectVisible">Select visible</button></div><div id="modelGroups" class="model-groups"></div><div id="modelCount" class="selected-count">0 models selected</div></div>
 <label>Product photos (up to 10 images; JPG, PNG or WebP; max 8 MB each)</label><input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="photoPreview" class="photos"></div><div id="imageStatus" class="progress"></div>
-<label>Description</label><textarea id="description"></textarea><button id="save">Publish product</button> <button type="button" class="secondary" id="resetForm">Clear form</button>
+<label>Description</label><textarea id="description"></textarea><button id="save">Publish product</button> <button type="button" class="secondary" id="reset">Clear form</button>
 </form><p class="notice">Products are saved to Cloudflare D1. Photos are stored in Cloudflare R2. You can select multiple phone models and upload up to 10 photos for each product.</p></div>
 <div class="panel"><h2>Products</h2><div id="list">Loading…</div></div>
+
+<div class="panel" id="shippingPanel">
+  <h2>Shipping Management</h2>
+  <p class="notice">Set a shipping price for each destination. Prices are stored in EUR. Only active countries are offered to customers.</p>
+  <form id="shippingForm">
+    <div class="grid">
+      <div><label for="shipCountry">Country *</label><select id="shipCountry" required><option value="">Choose a country…</option></select></div>
+      <div><label for="shipPrice">Shipping price (EUR) *</label><input id="shipPrice" type="number" min="0" max="10000" step="0.01" required placeholder="e.g. 5.90"></div>
+      <div><label for="shipMin">Estimated minimum delivery (days)</label><input id="shipMin" type="number" min="0" max="365" step="1" placeholder="e.g. 5"></div>
+      <div><label for="shipMax">Estimated maximum delivery (days)</label><input id="shipMax" type="number" min="0" max="365" step="1" placeholder="e.g. 10"></div>
+    </div>
+    <label><input id="shipActive" type="checkbox" checked style="width:auto;margin-right:8px"> Shipping available for this country</label>
+    <button id="shipSave" type="submit">Save shipping rate</button>
+    <button id="shipClear" class="secondary" type="button">Clear form</button>
+    <p id="shipMsg" class="notice" role="status"></p>
+  </form>
+  <h3>Saved country rates</h3>
+  <div id="shippingList">Loading shipping rates…</div>
+</div>
+
 </section></div>
 <script>
 const $=id=>document.getElementById(id);let photos=[];let currentFiles=[];
@@ -29,14 +51,14 @@ const catalog={
 function renderModels(filter=""){const q=filter.trim().toLowerCase();$('modelGroups').innerHTML=Object.entries(catalog).map(([brand,models])=>{const shown=models.filter(m=>m.toLowerCase().includes(q));if(!shown.length)return "";return `<div class="brand"><div class="brand-head"><span>${brand}</span><button type="button" class="secondary" data-brand="${brand}">Select all</button></div><div class="model-list">${shown.map(m=>`<label><input type="checkbox" name="model" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div></div>`}).join("")||'<p class="muted">No matching models.</p>';document.querySelectorAll('input[name="model"]').forEach(cb=>cb.checked=selectedModels.has(cb.value));$('modelCount').textContent=`${selectedModels.size} models selected`;document.querySelectorAll('[data-brand]').forEach(btn=>btn.onclick=()=>{const brand=btn.dataset.brand;catalog[brand].filter(m=>m.toLowerCase().includes($('modelSearch').value.trim().toLowerCase())).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)})}
 let selectedModels=new Set();$('modelGroups').addEventListener('change',e=>{if(e.target.name==='model'){e.target.checked?selectedModels.add(e.target.value):selectedModels.delete(e.target.value);$('modelCount').textContent=`${selectedModels.size} models selected`}});$('modelSearch').oninput=()=>renderModels($('modelSearch').value);$('clearModels').onclick=()=>{selectedModels.clear();renderModels($('modelSearch').value)};$('selectVisible').onclick=()=>{const q=$('modelSearch').value.trim().toLowerCase();Object.values(catalog).flat().filter(m=>m.toLowerCase().includes(q)).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)};renderModels();
 async function api(url,opts={}){const headers=opts.body instanceof FormData?opts.headers:{"Content-Type":"application/json",...(opts.headers||{})};const r=await fetch(url,{...opts,headers});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
-function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load()}
+function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();loadShipping()}
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent="Signing in…";try{await api('/api/auth',{method:'POST',body:JSON.stringify({password:$('password').value})});showApp()}catch(err){$('loginMsg').textContent=err.message}};
 $('logout').onclick=async()=>{await api('/api/auth',{method:'DELETE'});location.reload()};
 $('images').onchange=()=>{currentFiles=[...$('images').files];if(currentFiles.length+photos.length>10){$('imageStatus').textContent='Maximum 10 photos per product. Remove some photos or choose fewer files.';$('images').value='';currentFiles=[];return}for(const f of currentFiles){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024){$('imageStatus').textContent='Each photo must be JPG, PNG or WebP and no larger than 8 MB.';$('images').value='';currentFiles=[];return}}};
 async function uploadSelected(){for(let i=0;i<currentFiles.length;i++){const f=currentFiles[i];$('imageStatus').textContent=`Uploading photo ${i+1} of ${currentFiles.length}…`;const fd=new FormData();fd.append('image',f);const d=await api('/api/upload',{method:'POST',body:fd});photos.push({key:d.key,url:d.url});renderPhotos()}currentFiles=[];$('images').value='';$('imageStatus').textContent=`${photos.length} photo(s) ready.`}
 function renderPhotos(){$('photoPreview').innerHTML=photos.map((p,i)=>`<div class="photo"><img src="${esc(p.url)}" alt="Product photo ${i+1}"><span>${i+1}${i===0?' · Main':''}</span><button type="button" data-remove-photo="${i}" aria-label="Remove photo">×</button></div>`).join('');document.querySelectorAll('[data-remove-photo]').forEach(b=>b.onclick=()=>{photos.splice(Number(b.dataset.removePhoto),1);renderPhotos();$('imageStatus').textContent=`${photos.length} photo(s) selected.`})}
 $('productForm').onsubmit=async e=>{e.preventDefault();try{if(currentFiles.length)await uploadSelected();if(photos.length>10)throw Error('Maximum 10 photos.');const types=[...document.querySelectorAll('input[name="caseType"]:checked')].map(x=>x.value);const p={id:$('id').value,name:$('name').value,price:Number($('price').value),category:$('category').value,description:$('description').value,device_models:[...selectedModels],case_types:types,images:photos,image_key:photos[0]?.key||'',image_url:photos[0]?.url||''};await api('/api/products',{method:p.id?'PUT':'POST',body:JSON.stringify(p)});reset();await load();alert('Product saved.')}catch(err){alert(err.message)}};
-$('resetForm').onclick=reset;function reset(){$('productForm').reset();$('id').value='';photos=[];currentFiles=[];selectedModels.clear();renderModels($('modelSearch').value);renderPhotos();$('images').value='';$('imageStatus').textContent='';$('formTitle').textContent='Add a product';$('save').textContent='Publish product'}
+$('reset').onclick=reset;function reset(){$('productForm').reset();$('id').value='';photos=[];currentFiles=[];selectedModels.clear();renderModels($('modelSearch').value);renderPhotos();$('images').value='';$('imageStatus').textContent='';$('formTitle').textContent='Add a product';$('save').textContent='Publish product'}
 async function load(){
   try {
     const list = await api('/api/products?admin=1');
@@ -91,6 +113,57 @@ async function load(){
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.editProduct=id=>{const p=window.products.find(x=>x.id===id);$('id').value=p.id;$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('description').value=p.description||'';selectedModels=new Set(p.device_models||[]);renderModels($('modelSearch').value);document.querySelectorAll('input[name="caseType"]').forEach(cb=>cb.checked=(p.case_types||[]).includes(cb.value));photos=p.images?.length?p.images.map(x=>({...x})):(p.image_url?[{key:p.image_key||'',url:p.image_url}]:[]);renderPhotos();$('imageStatus').textContent=`${photos.length} existing photo(s). Add more or remove any.`;$('formTitle').textContent='Edit product';$('save').textContent='Save changes';window.scrollTo({top:0,behavior:'smooth'})};
 window.deleteProduct=async id=>{if(!confirm('Remove this product from the store?'))return;try{await api('/api/products',{method:'DELETE',body:JSON.stringify({id})});load()}catch(e){alert(e.message)}};
+
+const shippingCountries = [["AF", "Afghanistan"], ["AL", "Albania"], ["DZ", "Algeria"], ["AS", "American Samoa"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AQ", "Antarctica"], ["AG", "Antigua and Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AW", "Aruba"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivia, Plurinational State of"], ["BQ", "Bonaire, Sint Eustatius and Saba"], ["BA", "Bosnia and Herzegovina"], ["BW", "Botswana"], ["BV", "Bouvet Island"], ["BR", "Brazil"], ["IO", "British Indian Ocean Territory"], ["BN", "Brunei Darussalam"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["CV", "Cabo Verde"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"], ["CX", "Christmas Island"], ["CC", "Cocos (Keeling) Islands"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo"], ["CD", "Congo, The Democratic Republic of the"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["HR", "Croatia"], ["CU", "Cuba"], ["CW", "Curaçao"], ["CY", "Cyprus"], ["CZ", "Czechia"], ["CI", "Côte d'Ivoire"], ["DK", "Denmark"], ["DJ", "Djibouti"], ["DM", "Dominica"], ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"], ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands (Malvinas)"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["TF", "French Southern Territories"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GG", "Guernsey"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HM", "Heard Island and McDonald Islands"], ["VA", "Holy See (Vatican City State)"], ["HN", "Honduras"], ["HK", "Hong Kong"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IR", "Iran, Islamic Republic of"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IM", "Isle of Man"], ["IL", "Israel"], ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JE", "Jersey"], ["JO", "Jordan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KI", "Kiribati"], ["KP", "Korea, Democratic People's Republic of"], ["KR", "Korea, Republic of"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Lao People's Democratic Republic"], ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libya"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MH", "Marshall Islands"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["FM", "Micronesia, Federated States of"], ["MD", "Moldova, Republic of"], ["MC", "Monaco"], ["MN", "Mongolia"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["NF", "Norfolk Island"], ["MK", "North Macedonia"], ["MP", "Northern Mariana Islands"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestine, State of"], ["PA", "Panama"], ["PG", "Papua New Guinea"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PN", "Pitcairn"], ["PL", "Poland"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["QA", "Qatar"], ["RO", "Romania"], ["RU", "Russian Federation"], ["RW", "Rwanda"], ["RE", "Réunion"], ["BL", "Saint Barthélemy"], ["SH", "Saint Helena, Ascension and Tristan da Cunha"], ["KN", "Saint Kitts and Nevis"], ["LC", "Saint Lucia"], ["MF", "Saint Martin (French part)"], ["PM", "Saint Pierre and Miquelon"], ["VC", "Saint Vincent and the Grenadines"], ["WS", "Samoa"], ["SM", "San Marino"], ["ST", "Sao Tome and Principe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten (Dutch part)"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"], ["GS", "South Georgia and the South Sandwich Islands"], ["SS", "South Sudan"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["SD", "Sudan"], ["SR", "Suriname"], ["SJ", "Svalbard and Jan Mayen"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syrian Arab Republic"], ["TW", "Taiwan, Province of China"], ["TJ", "Tajikistan"], ["TZ", "Tanzania, United Republic of"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad and Tobago"], ["TN", "Tunisia"], ["TM", "Turkmenistan"], ["TC", "Turks and Caicos Islands"], ["TV", "Tuvalu"], ["TR", "Türkiye"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UM", "United States Minor Outlying Islands"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VE", "Venezuela, Bolivarian Republic of"], ["VN", "Viet Nam"], ["VG", "Virgin Islands, British"], ["VI", "Virgin Islands, U.S."], ["WF", "Wallis and Futuna"], ["EH", "Western Sahara"], ["YE", "Yemen"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"], ["AX", "Åland Islands"]];
+const shipCountry = $('shipCountry');
+shippingCountries.forEach(([code,name])=>{
+  const option=document.createElement('option');
+  option.value=code; option.textContent=`${name} (${code})`; shipCountry.appendChild(option);
+});
+let shippingRates=[];
+function clearShippingForm(){
+  $('shippingForm').reset(); $('shipCountry').value=''; $('shipActive').checked=true;
+  $('shipMsg').textContent=''; $('shipSave').textContent='Save shipping rate';
+}
+$('shipClear').onclick=clearShippingForm;
+async function loadShipping(){
+  $('shippingList').textContent='Loading shipping rates…';
+  try{
+    shippingRates=await api('/api/shipping?admin=1');
+    if(!Array.isArray(shippingRates)) throw Error('Unexpected shipping response.');
+    if(!shippingRates.length){$('shippingList').innerHTML='<p class="muted">No country rates saved yet. Add the first destination above.</p>';return;}
+    $('shippingList').innerHTML=`<div style="overflow-x:auto"><table class="shipping-table"><thead><tr><th>Country</th><th>Price</th><th>Delivery estimate</th><th>Status</th><th>Actions</th></tr></thead><tbody>${shippingRates.map((r)=>{
+      const days=(r.min_delivery_days==null&&r.max_delivery_days==null)?'Not set':`${r.min_delivery_days??'?'}–${r.max_delivery_days??'?'} days`;
+      return `<tr><td>${esc(r.country_name)} (${esc(r.country_code)})</td><td>€${Number(r.price_eur).toFixed(2)}</td><td>${days}</td><td class="shipping-status ${r.active?'':'off'}">${r.active?'Active':'Inactive'}</td><td><div class="shipping-actions"><button type="button" class="secondary" data-ship-edit="${esc(r.country_code)}">Edit</button>${r.active?`<button type="button" class="danger" data-ship-disable="${esc(r.country_code)}">Disable</button>`:''}</div></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+    document.querySelectorAll('[data-ship-edit]').forEach(btn=>btn.onclick=()=>{
+      const r=shippingRates.find(x=>x.country_code===btn.dataset.shipEdit); if(!r)return;
+      $('shipCountry').value=r.country_code; $('shipPrice').value=r.price_eur;
+      $('shipMin').value=r.min_delivery_days??''; $('shipMax').value=r.max_delivery_days??'';
+      $('shipActive').checked=!!r.active; $('shipSave').textContent='Update shipping rate';
+      $('shipMsg').textContent=`Editing ${r.country_name}. Saving will update its existing rate.`;
+      $('shippingPanel').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.querySelectorAll('[data-ship-disable]').forEach(btn=>btn.onclick=async()=>{
+      const code=btn.dataset.shipDisable; const r=shippingRates.find(x=>x.country_code===code); if(!r)return;
+      if(!confirm(`Disable shipping to ${r.country_name}? The saved rate will be kept.`))return;
+      try{await api('/api/shipping',{method:'DELETE',body:JSON.stringify({country_code:code})});await loadShipping();}
+      catch(e){alert(e.message)}
+    });
+  }catch(e){$('shippingList').textContent=e.message;}
+}
+$('shippingForm').onsubmit=async e=>{
+  e.preventDefault();
+  const code=$('shipCountry').value;
+  const country=shippingCountries.find(x=>x[0]===code);
+  if(!country){$('shipMsg').textContent='Please choose a country.';return;}
+  const payload={country_code:code,country_name:country[1],price_eur:Number($('shipPrice').value),min_delivery_days:$('shipMin').value===''?null:Number($('shipMin').value),max_delivery_days:$('shipMax').value===''?null:Number($('shipMax').value),active:$('shipActive').checked};
+  $('shipSave').disabled=true; $('shipMsg').textContent='Saving…';
+  try{await api('/api/shipping',{method:'POST',body:JSON.stringify(payload)});$('shipMsg').textContent='Shipping rate saved successfully.';clearShippingForm();await loadShipping();}
+  catch(err){$('shipMsg').textContent=err.message;}
+  finally{$('shipSave').disabled=false;}
+};
+
 // Restore an existing login session when the admin page is reopened.
-api('/api/auth').then(()=>showApp()).catch(()=>{});
+api('/api/products?admin=1').then(()=>showApp()).catch(()=>{});
 </script></body></html>
