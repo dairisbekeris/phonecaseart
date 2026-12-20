@@ -88,6 +88,25 @@ ype html>
   <div id="shippingList">Loading shipping rates…</div>
 </div>
 
+<div class="panel" id="shippingOverviewPanel">
+<h2>Shipping Overview (Public Information)</h2>
+<p class="notice">These approximate regional prices and delivery times appear on the public Shipping Information page. They do not change the actual country rates used in the shopping bag.</p>
+<form id="overviewForm">
+<input id="overviewCode" type="hidden">
+<div class="grid">
+<div><label for="overviewName">Region name *</label><input id="overviewName" required maxlength="100" placeholder="e.g. European Union"></div>
+<div><label for="overviewMinPrice">Approx. minimum price (EUR) *</label><input id="overviewMinPrice" type="number" min="0" max="10000" step="0.01" required></div>
+<div><label for="overviewMaxPrice">Approx. maximum price (EUR) *</label><input id="overviewMaxPrice" type="number" min="0" max="10000" step="0.01" required></div>
+<div><label for="overviewMinDays">Minimum delivery (days) *</label><input id="overviewMinDays" type="number" min="0" max="365" required></div>
+<div><label for="overviewMaxDays">Maximum delivery (days) *</label><input id="overviewMaxDays" type="number" min="0" max="365" required></div>
+</div>
+<label><input id="overviewActive" type="checkbox" checked style="width:auto;margin-right:8px"> Show this region publicly</label>
+<button id="overviewSave" type="submit">Save region</button> <button id="overviewClear" class="secondary" type="button">Clear form</button>
+<p id="overviewMsg" class="notice" role="status"></p>
+</form>
+<h3>Saved regional overview</h3><div id="overviewList">Loading regional overview…</div>
+</div>
+
 </section></div>
 <script>
 const $=id=>document.getElementById(id);let photos=[];let currentFiles=[];
@@ -100,7 +119,7 @@ const catalog={
 function renderModels(filter=""){const q=filter.trim().toLowerCase();$('modelGroups').innerHTML=Object.entries(catalog).map(([brand,models])=>{const shown=models.filter(m=>m.toLowerCase().includes(q));if(!shown.length)return "";return `<div class="brand"><div class="brand-head"><span>${brand}</span><button type="button" class="secondary" data-brand="${brand}">Select all</button></div><div class="model-list">${shown.map(m=>`<label><input type="checkbox" name="model" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div></div>`}).join("")||'<p class="muted">No matching models.</p>';document.querySelectorAll('input[name="model"]').forEach(cb=>cb.checked=selectedModels.has(cb.value));$('modelCount').textContent=`${selectedModels.size} models selected`;document.querySelectorAll('[data-brand]').forEach(btn=>btn.onclick=()=>{const brand=btn.dataset.brand;catalog[brand].filter(m=>m.toLowerCase().includes($('modelSearch').value.trim().toLowerCase())).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)})}
 let selectedModels=new Set();$('modelGroups').addEventListener('change',e=>{if(e.target.name==='model'){e.target.checked?selectedModels.add(e.target.value):selectedModels.delete(e.target.value);$('modelCount').textContent=`${selectedModels.size} models selected`}});$('modelSearch').oninput=()=>renderModels($('modelSearch').value);$('clearModels').onclick=()=>{selectedModels.clear();renderModels($('modelSearch').value)};$('selectVisible').onclick=()=>{const q=$('modelSearch').value.trim().toLowerCase();Object.values(catalog).flat().filter(m=>m.toLowerCase().includes(q)).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)};renderModels();
 async function api(url,opts={}){const headers=opts.body instanceof FormData?opts.headers:{"Content-Type":"application/json",...(opts.headers||{})};const r=await fetch(url,{...opts,headers});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
-function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();loadShipping();loadPromotion()}
+function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();loadShipping();loadPromotion();loadShippingOverview()}
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent="Signing in…";try{await api('/api/auth',{method:'POST',body:JSON.stringify({password:$('password').value})});showApp()}catch(err){$('loginMsg').textContent=err.message}};
 $('logout').onclick=async()=>{await api('/api/auth',{method:'DELETE'});location.reload()};
 $('images').onchange=()=>{currentFiles=[...$('images').files];if(currentFiles.length+photos.length>10){$('imageStatus').textContent='Maximum 10 photos per product. Remove some photos or choose fewer files.';$('images').value='';currentFiles=[];return}for(const f of currentFiles){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024){$('imageStatus').textContent='Each photo must be JPG, PNG or WebP and no larger than 8 MB.';$('images').value='';currentFiles=[];return}}};
@@ -287,6 +306,41 @@ $('shippingForm').onsubmit=async e=>{
   finally{$('shipSave').disabled=false;}
 };
 
+
+let shippingOverview=[];
+function clearOverviewForm(){ $('overviewForm').reset(); $('overviewCode').value=''; $('overviewActive').checked=true; $('overviewSave').textContent='Save region'; $('overviewMsg').textContent=''; }
+$('overviewClear').onclick=clearOverviewForm;
+async function loadShippingOverview(){
+ $('overviewList').textContent='Loading regional overview…';
+ try{
+  shippingOverview=await api('/api/shipping-overview?admin=1');
+  if(!Array.isArray(shippingOverview))throw Error('Unexpected response.');
+  if(!shippingOverview.length){$('overviewList').innerHTML='<p class="muted">No regions saved yet. Add your first region above.</p>';return;}
+  $('overviewList').innerHTML=`<div style="overflow-x:auto"><table class="shipping-table"><thead><tr><th>Region</th><th>Approx. price</th><th>Delivery estimate</th><th>Status</th><th>Actions</th></tr></thead><tbody>${shippingOverview.map(r=>`<tr><td>${esc(r.region_name)}</td><td>€${Number(r.min_price_eur).toFixed(2)}–€${Number(r.max_price_eur).toFixed(2)}</td><td>${r.min_delivery_days}–${r.max_delivery_days} days</td><td class="shipping-status ${r.active?'':'off'}">${r.active?'Visible':'Hidden'}</td><td><div class="shipping-actions"><button type="button" class="secondary" data-overview-edit="${esc(r.region_code)}">Edit</button>${r.active?`<button type="button" class="danger" data-overview-hide="${esc(r.region_code)}">Hide</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
+  document.querySelectorAll('[data-overview-edit]').forEach(b=>b.onclick=()=>{
+   const r=shippingOverview.find(x=>x.region_code===b.dataset.overviewEdit);if(!r)return;
+   $('overviewCode').value=r.region_code;$('overviewName').value=r.region_name;
+   $('overviewMinPrice').value=r.min_price_eur;$('overviewMaxPrice').value=r.max_price_eur;
+   $('overviewMinDays').value=r.min_delivery_days;$('overviewMaxDays').value=r.max_delivery_days;
+   $('overviewActive').checked=!!r.active;$('overviewSave').textContent='Update region';
+   $('overviewMsg').textContent=`Editing ${r.region_name}.`;$('shippingOverviewPanel').scrollIntoView({behavior:'smooth'});
+  });
+  document.querySelectorAll('[data-overview-hide]').forEach(b=>b.onclick=async()=>{
+   const code=b.dataset.overviewHide,r=shippingOverview.find(x=>x.region_code===code);if(!r||!confirm(`Hide ${r.region_name} from the public page?`))return;
+   try{await api('/api/shipping-overview',{method:'DELETE',body:JSON.stringify({region_code:code})});await loadShippingOverview();}catch(e){alert(e.message)}
+  });
+ }catch(e){$('overviewList').textContent=e.message;}
+}
+$('overviewForm').onsubmit=async e=>{
+ e.preventDefault();
+ const name=$('overviewName').value.trim();
+ const code=$('overviewCode').value||name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const payload={region_code:code,region_name:name,min_price_eur:Number($('overviewMinPrice').value),max_price_eur:Number($('overviewMaxPrice').value),min_delivery_days:Number($('overviewMinDays').value),max_delivery_days:Number($('overviewMaxDays').value),active:$('overviewActive').checked};
+ $('overviewSave').disabled=true;$('overviewMsg').textContent='Saving…';
+ try{await api('/api/shipping-overview',{method:'POST',body:JSON.stringify(payload)});$('overviewMsg').textContent='Regional overview saved.';clearOverviewForm();await loadShippingOverview();}
+ catch(err){$('overviewMsg').textContent=err.message;}
+ finally{$('overviewSave').disabled=false;}
+};
+
   api('/api/products?admin=1').then(()=>showApp()).catch(()=>{});
 </script></body></html>
-```
