@@ -1,6 +1,4 @@
-
-
-type html>
+<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Distinctive art-inspired phone cases for iPhone and Samsung.">
@@ -22,15 +20,15 @@ nav{display:flex;gap:32px;font-size:11px;font-weight:bold;letter-spacing:.8px}na
 .cartitem .item-controls .remove{width:auto;border:0;text-decoration:underline;color:#8a5d50}
 .actions{display:flex;gap:15px}.actions button{border:0;background:none;font-size:19px;position:relative}
 .count{position:absolute;top:-5px;right:-8px;background:#17201f;color:white;border-radius:50%;font-size:9px;padding:3px 5px}
-.hero{margin:24px auto 0;width:calc(100% - 112px);max-width:1220px;height:430px;min-height:0;background:#111817;color:white;display:grid;grid-template-columns:1fr 1fr;border-radius:2px;overflow:hidden;box-shadow:0 16px 38px #17201f12}
-.hero-copy{padding:46px 8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero{margin:28px auto 0;width:calc(100% - 64px);max-width:1450px;min-height:510px;background:#111817;color:white;display:grid;grid-template-columns:1fr 1fr}
+.hero-copy{padding:70px 9%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold;text-transform:uppercase}
-h1{font-size:clamp(42px,4.4vw,62px);line-height:1;letter-spacing:-2.5px;margin:19px 0 16px}
-.hero p{color:#c6ceca;font-size:14px;line-height:1.75;max-width:370px;margin:0 0 22px}
+h1{font-size:clamp(48px,5.4vw,76px);line-height:.98;letter-spacing:-3px;margin:26px 0 20px}
+.hero p{color:#c6ceca;font-size:15px;line-height:1.8;max-width:410px;margin:0 0 28px}
 .btn{display:inline-block;background:#17201f;color:white;border:1px solid #17201f;padding:15px 25px;font-size:10px;letter-spacing:1px;font-weight:bold;text-transform:uppercase}
 .btn.light{background:white;color:#17201f;border-color:white}.hero-art{background:radial-gradient(circle,#344b45,#14201e 70%);display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #d9b98a55;border-radius:50%;width:285px;height:285px}.hero-art:after{width:380px;height:380px}
-.phone{z-index:1;width:145px;height:285px;border:6px solid #101414;border-radius:27px;background:linear-gradient(145deg,#e9d8b8,#8ca99a 50%,#263c37);display:grid;place-items:center;box-shadow:0 20px 40px #0008;transform:rotate(7deg);color:white;font:27px Georgia;text-align:center;text-shadow:0 2px 6px #0008}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #d9b98a55;border-radius:50%;width:350px;height:350px}.hero-art:after{width:460px;height:460px}
+.phone{z-index:1;width:175px;height:345px;border:7px solid #101414;border-radius:30px;background:linear-gradient(145deg,#e9d8b8,#8ca99a 50%,#263c37);display:grid;place-items:center;box-shadow:0 25px 50px #0008;transform:rotate(8deg);color:white;font:32px Georgia;text-align:center;text-shadow:0 2px 6px #0008}
 .trust{display:flex;justify-content:center;gap:60px;background:white;padding:25px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#59635f;flex-wrap:wrap}
 section.content{max-width:1380px;margin:auto;padding:78px 5.5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section-head h2{font-size:34px;letter-spacing:-1px;margin:10px 0}.muted{color:var(--muted);font-size:12px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.category{height:240px;position:relative;overflow:hidden;padding:24px;display:flex;align-items:end;color:white;background:linear-gradient(140deg,#d6e0d9,#617c70)}
@@ -75,10 +73,10 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 
 .mobilemenu{display:none}
 @media(max-width:850px){nav{gap:15px}.products{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.hero{height:auto;min-height:0;width:100%;border-radius:0;grid-template-columns:1fr}.hero-copy{padding:48px 8%}.hero-art{min-height:250px}.phone{width:125px;height:245px;font-size:24px}.hero-art:before{width:230px;height:230px}.hero-art:after{width:300px;height:300px}header{height:66px;padding:0 5%}nav{display:none}.mobilemenu{display:block}.hero{width:100%;margin:0;grid-template-columns:1fr}.hero-copy{padding:52px 8%}.hero-art{min-height:300px}.trust{gap:15px;font-size:9px}.content{padding:55px 5%}.section-head{display:block}.categories{grid-template-columns:1fr}.category{height:205px}.toolbar{display:block}.search{margin-top:12px}.search input,.search select{width:50%;min-width:0}.visual{height:215px}.visual .case{transform:scale(.82)}.story{grid-template-columns:1fr}.story-copy{padding:40px 8%}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:620px){header{height:66px;padding:0 5%}nav{display:none}.mobilemenu{display:block}.hero{width:100%;margin:0;grid-template-columns:1fr}.hero-copy{padding:52px 8%}.hero-art{min-height:300px}.trust{gap:15px;font-size:9px}.content{padding:55px 5%}.section-head{display:block}.categories{grid-template-columns:1fr}.category{height:205px}.toolbar{display:block}.search{margin-top:12px}.search input,.search select{width:50%;min-width:0}.visual{height:215px}.visual .case{transform:scale(.82)}.story{grid-template-columns:1fr}.story-copy{padding:40px 8%}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 
 /* Store improvements */
-.actions{align-items:center;gap:12px}.header-search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:7px 10px;min-width:170px}.header-search span{font-size:20px;color:var(--muted)}.header-search input{border:0;outline:0;width:125px;font-size:11px;background:transparent;cursor:text}.wish-trigger{border:0;background:none;font-size:22px;position:relative;padding:5px}.wish-trigger.is-active{color:#a34e58}.wish-trigger .count{top:-1px;right:-5px}.categories{grid-template-columns:repeat(4,1fr)}.category:nth-child(4){background:linear-gradient(140deg,#e5e0d5,#8b8b76)}.category:nth-child(4):before{background:repeating-linear-gradient(45deg,#e7d8bd 0 13px,#71877b 13px 26px)}.visual{isolation:isolate}.favorite-btn{position:absolute;z-index:4;right:11px;top:11px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffed;color:#17201f;font-size:21px;line-height:1}.favorite-btn.active{color:#b24f5b}.info .description{font-size:12px;line-height:1.65;color:#626d67;margin:10px 0 0}.about-story{max-width:1380px;margin:55px auto;padding:clamp(42px,6vw,82px) 5.5%;background:#e9e9e1}.about-intro{max-width:850px;margin:0 auto 48px;text-align:center}.about-intro h2{font-size:clamp(34px,4.4vw,54px);line-height:1.04;letter-spacing:-1.8px;margin:15px 0 22px}.about-intro p{max-width:760px;margin:0 auto 18px;color:#606b65;font-size:14px;line-height:1.9}.about-kicker{display:inline-block;margin-top:8px;color:#9a7850;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}.about-values article{background:#f8f8f4;padding:27px 25px;min-height:190px;border-top:2px solid #d9b98a}.about-values article span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #d9b98a;border-radius:50%;font-size:10px;letter-spacing:1px;color:#98754b}.about-values h3{font-size:18px;margin:17px 0 9px}.about-values p{font-size:12px;line-height:1.8;color:#69736e;margin:0}.about-why{margin:54px auto 0;padding-top:42px;border-top:1px solid #d4d7ce}.about-why-head{text-align:center;max-width:700px;margin:0 auto 26px}.about-why-head h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.8px;margin:10px 0}.about-why-head p{font-size:13px;line-height:1.8;color:#69736e;margin:0}.about-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.about-benefits article{padding:21px 18px;background:#f3f4ee}.about-benefits .benefit-mark{font-size:19px;color:#a17d50}.about-benefits h4{font-size:13px;margin:12px 0 7px}.about-benefits p{font-size:11px;line-height:1.7;color:#69736e;margin:0}.about-endnote{text-align:center;margin:32px 0 0;color:#69736e;font-size:12px;line-height:1.8}.about-endnote strong{color:#17201f}@media(max-width:850px){.about-benefits{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.about-story{margin:25px 0;padding:45px 5%}.about-values{grid-template-columns:1fr;gap:12px}.about-values article{min-height:0}.about-benefits{grid-template-columns:1fr 1fr}.about-why{margin-top:38px;padding-top:32px}}.coupon{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}.coupon label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}.coupon>div{display:flex;gap:7px}.coupon input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);font-size:12px;cursor:text}.coupon button{padding:0 14px;border:0;background:#17201f;color:white;font-size:10px;font-weight:bold;text-transform:uppercase}.discount-row{color:#49745c}.sale-prices{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.sale-prices del{color:#8b928d;font-weight:normal}.sale-prices strong{color:#a34e58}.sale-badge{background:#a34e58;color:white;padding:3px 5px;font-size:9px;letter-spacing:.5px}.grand-total{font-size:15px}.toolbar .search{margin-left:auto}
+.actions{align-items:center;gap:12px}.header-search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:7px 10px;min-width:170px}.header-search span{font-size:20px;color:var(--muted)}.header-search input{border:0;outline:0;width:125px;font-size:11px;background:transparent;cursor:text}.wish-trigger{border:0;background:none;font-size:22px;position:relative;padding:5px}.wish-trigger.is-active{color:#a34e58}.wish-trigger .count{top:-1px;right:-5px}.categories{grid-template-columns:repeat(4,1fr)}.category:nth-child(4){background:linear-gradient(140deg,#e5e0d5,#8b8b76)}.category:nth-child(4):before{background:repeating-linear-gradient(45deg,#e7d8bd 0 13px,#71877b 13px 26px)}.visual{isolation:isolate}.favorite-btn{position:absolute;z-index:4;right:11px;top:11px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffed;color:#17201f;font-size:21px;line-height:1}.favorite-btn.active{color:#b24f5b}.info .description{font-size:12px;line-height:1.65;color:#626d67;margin:10px 0 0}.about-story{max-width:1380px;margin:55px auto;padding:70px 5.5%;background:#e9e9e1}.about-intro{max-width:760px;margin:0 auto 42px;text-align:center}.about-intro h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:14px 0}.about-intro p{max-width:680px;margin:0 auto 24px;color:#606b65;font-size:14px;line-height:1.85}.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.about-values article{background:#f8f8f4;padding:25px}.about-values article span{font-size:11px;letter-spacing:2px;color:#a17d50}.about-values h3{font-size:18px;margin:15px 0 8px}.about-values p{font-size:12px;line-height:1.7;color:#69736e;margin:0}.coupon{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}.coupon label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}.coupon>div{display:flex;gap:7px}.coupon input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);font-size:12px;cursor:text}.coupon button{padding:0 14px;border:0;background:#17201f;color:white;font-size:10px;font-weight:bold;text-transform:uppercase}.discount-row{color:#49745c}.sale-prices{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.sale-prices del{color:#8b928d;font-weight:normal}.sale-prices strong{color:#a34e58}.sale-badge{background:#a34e58;color:white;padding:3px 5px;font-size:9px;letter-spacing:.5px}.grand-total{font-size:15px}.toolbar .search{margin-left:auto}
 @media(max-width:850px){.header-search{min-width:125px}.header-search input{width:85px}.categories{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.actions{gap:7px}.header-search{min-width:0;width:112px;height:36px;padding:5px 7px;justify-content:flex-start;border:1px solid var(--line);background:#fff}.header-search input{display:block;width:78px;font-size:10px}.wish-trigger{font-size:20px}.categories{grid-template-columns:1fr}.about-story{margin:25px 0;padding:48px 5%}.about-values{grid-template-columns:1fr}.toolbar .search{margin-left:0}}
 
@@ -105,32 +103,11 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 @media(max-width:620px){.checkout-grid{grid-template-columns:1fr}.checkout-grid .wide{grid-column:auto}.shipping-guide{padding:42px 5%}}
 
 
-.site-footer{background:#111817;color:#fff;padding:58px 5.5% 22px;margin-top:0}
-.site-footer .logo{color:#fff}.site-footer .logo span{color:var(--gold)}
-.site-footer .footgrid{grid-template-columns:2fr 1fr 1fr 1fr;gap:42px}
-.site-footer .footgrid h4{color:#fff;font-size:10px;letter-spacing:1.6px;margin:5px 0 20px}
-.site-footer .footgrid p,.site-footer .footgrid a{color:#c0c9c4;font-size:12px;line-height:1.9}
-.site-footer .footgrid a:hover{color:var(--gold)}
-.site-footer .footer-about p{max-width:330px;margin:18px 0 12px}
-.site-footer .footer-about-link{color:var(--gold)!important}
-.site-footer .copyright{border-color:#ffffff26;color:#9da9a3}
-.info-modal{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:22px}
-.info-modal.open{display:flex}
-.info-backdrop{position:absolute;inset:0;background:#07100ee0;backdrop-filter:blur(4px)}
-.info-dialog{position:relative;width:min(820px,100%);max-height:min(86vh,900px);overflow:auto;background:#fff;padding:clamp(26px,5vw,54px);box-shadow:0 24px 80px #0005}
-.info-close{position:absolute;right:18px;top:14px;border:0;background:#f1f2ed;color:#17201f;width:38px;height:38px;font-size:26px;line-height:1}
-.info-dialog h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;margin:12px 45px 22px 0}
-.info-content{color:#5f6965;font-size:14px;line-height:1.8}
-.info-content h3{color:#17201f;font-size:17px;margin:24px 0 8px}
-.info-content p{margin:0 0 14px}
-.info-content ul{padding-left:20px}
-.info-content .shipping-table-wrap{overflow-x:auto;margin:22px 0}
-.info-content .shipping-table{width:100%;border-collapse:collapse;font-size:13px}
-.info-content .shipping-table th,.info-content .shipping-table td{text-align:left;padding:13px 12px;border-bottom:1px solid #e6e8e2}
-.info-content .shipping-table th{background:#f4f5f1;color:#17201f;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-body.info-open{overflow:hidden}
-@media(max-width:800px){.site-footer .footgrid{grid-template-columns:1fr 1fr;gap:28px}}
-@media(max-width:520px){.site-footer .footgrid{grid-template-columns:1fr;gap:20px}.info-modal{padding:10px}.info-dialog{max-height:92vh;padding:28px 20px}.info-dialog h2{font-size:30px}}
+/* Product detail experience */
+.product-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17201f12}.product-card .visual{cursor:pointer}.product-card .photo-open{cursor:pointer}.product-card .info{padding:14px 15px 17px}.product-card .info h3{font-size:14px;margin:0 0 9px}.product-card .meta{align-items:center}.product-card .sale-prices{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.product-card .sale-prices del{color:#8a928d;font-size:11px}.product-card .sale-prices strong{color:#9b4147;font-size:14px}.product-card .sale-badge{background:#a34e58;color:#fff;padding:3px 5px;font-size:9px}.product-open-hint{display:block;margin-top:10px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#69736e}
+.product-detail-modal{display:none;position:fixed;inset:0;z-index:60;overflow:auto;background:#111817d9;padding:28px 16px}.product-detail-modal.open{display:block}.detail-dialog{position:relative;width:min(1320px,100%);margin:18px auto;background:#fdfdfa;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);box-shadow:0 24px 70px #0005}.detail-close{position:absolute;z-index:4;right:13px;top:13px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:25px}.detail-gallery{padding:28px;background:#f0f1ec;min-width:0;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"thumbs main";gap:14px;align-items:start}.detail-main-photo{grid-area:main;width:100%;height:min(680px,74vh);object-fit:contain;background:#fff;display:block;border-radius:10px}.detail-thumbs{grid-area:thumbs;display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;max-height:min(680px,74vh);padding:2px 3px 2px 0}.detail-thumbs button{flex:0 0 68px;width:64px;height:68px;border:2px solid transparent;border-radius:8px;padding:2px;background:#fff}.detail-thumbs button.active{border-color:#17201f}.detail-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:5px}.detail-copy{padding:58px 42px 35px;min-width:0}.detail-category{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8a785f}.detail-copy h2{font-size:clamp(25px,3vw,36px);line-height:1.1;margin:10px 0 12px}.detail-price{font-size:19px;font-weight:bold;margin:0 0 18px}.detail-price del{font-size:14px;color:#8a928d;font-weight:normal;margin-right:8px}.detail-price .sale-badge{margin-left:8px}.detail-description{font-size:13px;line-height:1.8;color:#606b65;white-space:pre-wrap;margin:18px 0 25px}.detail-options{display:grid;gap:12px;margin:20px 0}.detail-options label{display:block;font-size:11px;font-weight:bold;margin-bottom:6px}.detail-options select{width:100%;padding:13px;border:1px solid #d6dad3;background:white;color:#17201f}.detail-add{width:100%;padding:15px;background:#17201f;color:#fff;border:1px solid #17201f;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.detail-reviews{grid-column:1/-1;padding:35px 5%;border-top:1px solid var(--line)}.detail-reviews h3{font-size:23px;margin:0 0 8px}.review-list{display:grid;gap:12px;margin:20px 0 30px}.review-item{background:#f4f5f0;padding:16px}.review-item-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.review-stars{color:#a67d43;letter-spacing:2px}.review-item p{font-size:13px;line-height:1.7;color:#515c56;margin:10px 0 0}.review-reply{margin-top:12px;padding:12px;background:#fff;border-left:3px solid #b08b5d;font-size:12px;line-height:1.6}.review-form{max-width:680px;background:#f4f5f0;padding:20px}.review-form h4{font-size:17px;margin:0 0 15px}.review-form .review-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.review-form label{display:block;font-size:11px;font-weight:bold}.review-form input,.review-form textarea,.review-form select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d6dad3;background:#fff}.review-form textarea{min-height:110px;resize:vertical}.review-form .wide{grid-column:1/-1}.review-form button{margin-top:14px;padding:12px 18px;background:#17201f;color:#fff;border:0;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}.review-status{font-size:12px;color:#58665d;margin-top:10px;min-height:16px}
+@media(max-width:760px){.product-detail-modal{padding:8px}.detail-dialog{grid-template-columns:1fr;margin:8px auto}.detail-gallery{padding:14px;grid-template-columns:1fr;grid-template-areas:"main" "thumbs";gap:10px}.detail-main-photo{height:46vh}.detail-thumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:2px 0 5px}.detail-thumbs button{flex:0 0 62px;width:62px;height:66px}.detail-copy{padding:25px 20px}.detail-reviews{padding:25px 20px}.review-form .review-fields{grid-template-columns:1fr}.review-form .wide{grid-column:auto}}
+
 </style></head>
 <body>
 <div class="announcement">Free shipping on selected orders · Discover your style</div>
@@ -150,62 +127,33 @@ body.info-open{overflow:hidden}
 <section class="content" id="shop" style="padding-top:20px"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Find your new favourite</h2></div><p class="muted">Fresh looks for everyday life.</p></div>
 <div class="toolbar"><div class="filters"><button class="filter active" data-f="All" onclick="filterBy('All')">All designs</button><button class="filter" data-f="Retro" onclick="filterBy('Retro')">Retro</button><button class="filter" data-f="Nature" onclick="filterBy('Nature')">Nature</button><button class="filter" data-f="Abstract" onclick="filterBy('Abstract')">Abstract</button><button class="filter" data-f="Minimal" onclick="filterBy('Minimal')">Minimal</button></div><div class="search"><select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
 <div class="products" id="products"><p class="muted">Loading the latest designs…</p></div><p class="muted" id="catalogStatus">Showing products published in the PhoneCaseArt admin panel.</p></section>
-<section class="about-story" id="about">
- <div class="about-intro">
-  <div class="eyebrow">The PhoneCaseArt story</div>
-  <h2>More than a phone case.<br>Make it yours.</h2>
-  <p>At PhoneCaseArt, we believe the little things you carry every day can say a lot about who you are. Your phone is always by your side — so why not give it a look that feels like you?</p>
-  <p>Our collection brings together expressive artwork and design ideas inspired by retro style, nature, colour, modern art and minimal details. Whether you love something bold or prefer a more understated look, explore designs that let your personal style shine.</p>
-  <a href="#shop" class="btn">Explore the collection</a>
-  <div class="about-kicker">Art • Colour • Everyday expression</div>
+<section class="about-story" id="about"><div class="about-intro"><div class="eyebrow">A little about us</div><h2>More than protection.<br>A little piece of you.</h2><p>PhoneCaseArt is a home for expressive phone case designs. We bring together art, colour and ideas from different styles to help you choose a case that feels personal — whether you love bold retro looks, nature-inspired details or clean minimal design.</p><a href="#shop" class="btn">Find your design</a></div><div class="about-values"><article><span>01</span><h3>Design first</h3><p>Distinctive artwork and carefully considered details make every design feel special.</p></article><article><span>02</span><h3>Your phone, your fit</h3><p>Choose your phone model and case type from the options available on each product.</p></article><article><span>03</span><h3>Made to express you</h3><p>Explore different collections and find the style that matches your everyday.</p></article></div></section>
+<section class="newsletter"><h2>A little inspiration in your inbox.</h2><p>Be first to hear about new designs and special offers.</p><form onsubmit="event.preventDefault();toast('Newsletter signup is a demo. Connect an email service to activate it.');"><input type="email" placeholder="Your email address" required><button>Sign me up</button></form></section></main>
+<section class="shipping-guide" id="shipping">
+ <div class="eyebrow">Delivery information</div><h2>Shipping information</h2>
+ <p>Approximate shipping prices and delivery times by region. Your exact shipping price is calculated in your bag after you select your country.</p>
+ <div class="shipping-table-wrap"><table class="shipping-table"><thead><tr><th>Destination</th><th>Approx. shipping price</th><th>Estimated delivery</th></tr></thead><tbody id="publicShippingRows"><tr><td colspan="3">Loading shipping destinations…</td></tr></tbody></table></div>
+ <p class="note">These prices are approximate. The exact shipping price for your country is shown in your bag at checkout.</p>
+</section>
+<footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
+<div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetail()" aria-hidden="true">
+ <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <button class="detail-close" type="button" aria-label="Close product details" onclick="closeProductDetail()">×</button>
+  <div class="detail-gallery"><img class="detail-main-photo" id="detailMainPhoto" src="" alt="Product photo"><div class="detail-thumbs" id="detailThumbs"></div></div>
+  <div class="detail-copy"><div class="detail-category" id="detailCategory"></div><h2 id="detailTitle"></h2><div class="detail-price" id="detailPrice"></div><div class="detail-description" id="detailDescription"></div>
+   <div class="detail-options" id="detailOptions"></div>
+   <button class="detail-add" type="button" id="detailAdd">Add to bag</button>
+   <p class="note" style="margin-top:12px">Choose your phone model and case type before adding this design to your bag.</p>
+  </div>
+  <section class="detail-reviews" aria-labelledby="reviewsHeading"><h3 id="reviewsHeading">Customer reviews</h3><p class="muted" id="reviewIntro">Read feedback from customers who have chosen this design.</p><div class="review-list" id="publicReviewList">Loading reviews…</div>
+   <form class="review-form" id="customerReviewForm"><h4>Write a review</h4><div class="review-fields">
+    <label>Your name<input id="reviewCustomerName" maxlength="100" required autocomplete="name"></label>
+    <label>Email address<input id="reviewCustomerEmail" type="email" maxlength="200" required autocomplete="email"></label>
+    <label>Rating<select id="reviewRating" required><option value="">Choose a rating</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Very good</option><option value="3">★★★ — Good</option><option value="2">★★ — Fair</option><option value="1">★ — Poor</option></select></label>
+    <label class="wide">Your review<textarea id="reviewText" maxlength="3000" required placeholder="Tell others what you think about this design…"></textarea></label>
+   </div><button type="submit" id="submitReview">Submit review</button><p class="review-status" id="reviewFormStatus" role="status"></p><p class="note">Your review will appear publicly after it has been checked by our team. Please do not include private information.</p></form>
+  </section>
  </div>
- <div class="about-values">
-  <article><span>01</span><h3>Design with personality</h3><p>Discover distinctive artwork, playful patterns and carefully selected styles created to help your phone stand out from the ordinary.</p></article>
-  <article><span>02</span><h3>Find your fit</h3><p>Choose from the phone models and case types listed on each product. Check the available options to find the combination that suits your device.</p></article>
-  <article><span>03</span><h3>Your style, your choice</h3><p>From vintage-inspired designs to nature themes and clean modern looks, browse different collections and find the one that feels right for you.</p></article>
- </div>
- <div class="about-why">
-  <div class="about-why-head"><div class="eyebrow">A little more to love</div><h3>Why shop with PhoneCaseArt?</h3><p>We want choosing your next phone case to feel simple, inspiring and personal — from browsing designs to getting help with your order.</p></div>
-  <div class="about-benefits">
-   <article><div class="benefit-mark">✦</div><h4>Distinctive collections</h4><p>Explore retro, nature, abstract and minimal styles in one place.</p></article>
-   <article><div class="benefit-mark">⌕</div><h4>Easy to explore</h4><p>Search designs, browse collections and save favourites for later.</p></article>
-   <article><div class="benefit-mark">↗</div><h4>Delivery information</h4><p>Check available destinations, shipping prices and estimated delivery before ordering.</p></article>
-   <article><div class="benefit-mark">♡</div><h4>Here to help</h4><p>Contact us every day with questions about products, orders or delivery.</p></article>
-  </div>
-  <p class="about-endnote"><strong>Find a design that feels like you.</strong><br>Take a look around and discover your next favourite.</p>
- </div>
-</section></main>
-<footer class="site-footer">
- <div class="footgrid">
-  <div class="footer-about">
-   <a class="logo" href="#home">PhoneCase<span>Art</span></a>
-   <p>Distinctive phone case designs made for everyday self-expression. Find a design that feels like you.</p>
-   <a class="footer-about-link" href="#about">Discover our story →</a>
-  </div>
-  <div><h4>Explore</h4>
-   <a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a>
-  </div>
-  <div><h4>Customer care</h4>
-   <a href="#" data-info="shipping">Shipping information</a>
-   <a href="#" data-info="returns">Returns &amp; refunds</a>
-   <a href="#" data-info="contact">Contact us</a>
-  </div>
-  <div><h4>Information</h4>
-   <a href="#" data-info="faq">FAQ</a>
-   <a href="#" data-info="privacy">Privacy policy</a>
-   <a href="#" data-info="terms">Terms &amp; conditions</a>
-  </div>
- </div>
- <div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div>
-</footer>
-<div class="info-modal" id="infoModal" aria-hidden="true">
- <div class="info-backdrop" data-info-close></div>
- <section class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-  <button class="info-close" type="button" aria-label="Close information" data-info-close>×</button>
-  <div class="eyebrow" id="infoEyebrow">PhoneCaseArt information</div>
-  <h2 id="infoTitle">Information</h2>
-  <div class="info-content" id="infoContent"></div>
- </section>
 </div>
 <div class="gallery-modal" id="galleryModal" onclick="if(event.target===this)closeGallery()">
  <div class="gallery-box">
@@ -276,15 +224,59 @@ function render(){
  if(s==="low")a.sort((x,y)=>salePrice(x.price)-salePrice(y.price));
  if(s==="high")a.sort((x,y)=>salePrice(y.price)-salePrice(x.price));
  document.getElementById("products").innerHTML=a.map(p=>{
-  const imgs=productImages(p),models=productModels(p),cases=productCases(p);
-  const photo=imgs[0]?.url;
-  const regularPrice=Number(p.price)||0, discountedPrice=salePrice(regularPrice), hasSale=!!currentDiscount();
+  const imgs=productImages(p),photo=imgs[0]?.url;
+  const regularPrice=Number(p.price)||0,discountedPrice=salePrice(regularPrice),hasSale=!!currentDiscount();
   const priceHtml=hasSale?`<span class="sale-prices"><del>${money(regularPrice)}</del> <strong>${money(discountedPrice)}</strong> <span class="sale-badge">-${currentDiscount()}%</span></span>`:`<b>${money(regularPrice)}</b>`;
-  const modelSelect=models.length?`<select id="model-${esc(p.id)}" aria-label="Choose phone model"><option value="">Choose phone model</option>${models.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
-  const caseSelect=cases.length?`<select id="case-${esc(p.id)}" aria-label="Choose case type"><option value="">Choose case type</option>${cases.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:"";
-  return `<article class="card"><div class="visual ${photo?"has-photo":""}">${photo?`<button class="photo-open" type="button" aria-label="View photos of ${esc(p.name)}" onclick="openGallery('${esc(p.id)}',0)"><img class="product-photo" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy">${imgs.length>1?`<span class="photo-count">View all ${imgs.length} photos ↗</span>`:"<span class=\"photo-count\">View photo ↗</span>"}</button>`:`<div class="case">PHONE<br>CASE</div>`}<button type="button" class="favorite-btn ${favorites.includes(String(p.id))?"active":""}" aria-label="${favorites.includes(String(p.id))?"Remove from":"Add to"} favourites" onclick="toggleFavorite('${esc(p.id)}')">${favorites.includes(String(p.id))?"♥":"♡"}</button><span class="badge">${esc(p.category||"Design")}</span></div><div class="info"><h3>${esc(p.name)}</h3><div class="meta"><span class="muted">${imgs.length} photo${imgs.length===1?"":"s"}${imgs.length?` · <button type="button" class="view-photos" onclick="openGallery('${esc(p.id)}',0)">View photos</button>`:""}</span>${priceHtml}</div>${p.description?`<p class="description">${esc(p.description)}</p>`:""}${modelSelect||caseSelect?`<div class="product-options">${modelSelect}${caseSelect}</div>`:""}<button class="add" onclick="add('${esc(p.id)}')">Add to bag</button></div></article>`;
+  return `<article class="card product-card" role="button" tabindex="0" aria-label="View ${esc(p.name)} details" onclick="openProductDetail('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${esc(p.id)}')}">
+   <div class="visual ${photo?"has-photo":""}">${photo?`<img class="product-photo" src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="case">PHONE<br>CASE</div>`}
+    <button type="button" class="favorite-btn ${favorites.includes(String(p.id))?"active":""}" aria-label="${favorites.includes(String(p.id))?"Remove from":"Add to"} favourites" onclick="event.stopPropagation();toggleFavorite('${esc(p.id)}')">${favorites.includes(String(p.id))?"♥":"♡"}</button><span class="badge">${esc(p.category||"Design")}</span>
+   </div><div class="info"><h3>${esc(p.name)}</h3><div class="meta">${priceHtml}</div><span class="product-open-hint">View details &amp; choose your case →</span></div></article>`;
  }).join("")||(favoritesOnly?'<p class="muted">No favourites yet. Tap the heart on a design to save it here.</p>':'<p class="muted">No products available in this collection yet.</p>');
 }
+let detailProduct=null,detailGalleryIndex=0;
+function openProductDetail(id){
+ detailProduct=data.find(p=>String(p.id)===String(id));if(!detailProduct)return;
+ const p=detailProduct,imgs=productImages(p),regular=Number(p.price)||0,discounted=salePrice(regular),hasSale=!!currentDiscount();
+ document.getElementById("detailCategory").textContent=p.category||"Phone case design";
+ document.getElementById("detailTitle").textContent=p.name||"Phone case";
+ document.getElementById("detailPrice").innerHTML=hasSale?`<del>${money(regular)}</del><strong>${money(discounted)}</strong><span class="sale-badge">-${currentDiscount()}%</span>`:money(regular);
+ document.getElementById("detailDescription").textContent=p.description||"More details about this design will be added soon.";
+ const models=productModels(p),cases=productCases(p);
+ document.getElementById("detailOptions").innerHTML=`${models.length?`<div><label for="detailModel">Phone model *</label><select id="detailModel"><option value="">Choose your phone model</option>${models.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></div>`:`<p class="note">Phone model options have not yet been added for this product.</p>`}${cases.length?`<div><label for="detailCase">Case type *</label><select id="detailCase"><option value="">Choose case type</option>${cases.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></div>`:`<p class="note">Case type options have not yet been added for this product.</p>`}`;
+ detailGalleryIndex=0;renderDetailGallery();
+ document.getElementById("detailAdd").onclick=()=>add(p.id,true);
+ document.getElementById("reviewFormStatus").textContent="";document.getElementById("customerReviewForm").reset();
+ document.getElementById("productDetailModal").classList.add("open");document.getElementById("productDetailModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ loadPublicReviews(p.id);
+}
+function renderDetailGallery(){
+ const imgs=productImages(detailProduct),main=document.getElementById("detailMainPhoto");
+ if(!imgs.length){main.removeAttribute("src");main.alt="No product photos available";document.getElementById("detailThumbs").innerHTML="";return;}
+ detailGalleryIndex=Math.max(0,Math.min(detailGalleryIndex,imgs.length-1));main.src=imgs[detailGalleryIndex].url;main.alt=(detailProduct.name||"Product")+" — photo "+(detailGalleryIndex+1);
+ document.getElementById("detailThumbs").innerHTML=imgs.map((im,i)=>`<button type="button" class="${i===detailGalleryIndex?"active":""}" aria-label="Show product photo ${i+1}" onclick="detailGalleryIndex=${i};renderDetailGallery()"><img src="${esc(im.url)}" alt=""></button>`).join("");
+}
+function closeProductDetail(){document.getElementById("productDetailModal").classList.remove("open");document.getElementById("productDetailModal").setAttribute("aria-hidden","true");document.body.style.overflow="";detailProduct=null;}
+async function loadPublicReviews(productId){
+ const box=document.getElementById("publicReviewList");box.innerHTML='<p class="muted">Loading approved reviews…</p>';
+ try{
+  const response=await fetch(`/api/reviews?product_id=${encodeURIComponent(productId)}`,{headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("Reviews are temporarily unavailable.");
+  const rows=await response.json();if(!Array.isArray(rows))throw new Error("Unexpected reviews response.");
+  box.innerHTML=rows.length?rows.map(r=>`<article class="review-item"><div class="review-item-head"><strong>${esc(r.customer_name||"Customer")}</strong><span class="review-stars" aria-label="${Number(r.rating)||0} out of 5 stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${"☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</span></div><p>${esc(r.review_text||"")}</p>${r.admin_reply?`<div class="review-reply"><strong>PhoneCaseArt replied:</strong><br>${esc(r.admin_reply)}</div>`:""}</article>`).join(""):'<p class="muted">There are no approved reviews for this design yet. Be the first to share your experience.</p>';
+ }catch(e){box.innerHTML=`<p class="muted">${esc(e.message)}</p>`;}
+}
+document.getElementById("customerReviewForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!detailProduct)return;
+ const button=document.getElementById("submitReview"),status=document.getElementById("reviewFormStatus");
+ const payload={product_id:String(detailProduct.id),customer_name:document.getElementById("reviewCustomerName").value.trim(),customer_email:document.getElementById("reviewCustomerEmail").value.trim(),rating:Number(document.getElementById("reviewRating").value),review_text:document.getElementById("reviewText").value.trim()};
+ if(!payload.customer_name||!payload.customer_email||!payload.rating||!payload.review_text){status.textContent="Please complete all review fields.";return;}
+ button.disabled=true;status.textContent="Submitting your review…";
+ try{const response=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not submit your review.");e.target.reset();status.textContent="Thank you! Your review has been submitted and will appear after moderation.";}
+ catch(err){status.textContent=err.message;}
+ finally{button.disabled=false;}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("productDetailModal").classList.contains("open"))closeProductDetail();});
+
 let galleryProduct=null,galleryIndex=0;
 function openGallery(id,index=0){
  galleryProduct=data.find(p=>String(p.id)===String(id));
@@ -332,20 +324,19 @@ async function loadProducts(){
   if(status)status.textContent=data.length?`${data.length} design${data.length===1?"":"s"} available — updated from the admin panel.`:"New designs are coming soon.";
  }catch(e){box.innerHTML='<p class="muted">We could not load the collection right now. Please try again shortly.</p>';if(status)status.textContent="";}
 }
-function add(id){
+function add(id,fromDetail=false){
  const p=data.find(x=>String(x.id)===String(id));
  if(!p){toast("This product is not available. Please refresh the page.");return}
-const modelEl=document.getElementById("model-"+String(id));
-const caseEl=document.getElementById("case-"+String(id));
- const model=modelEl?.value||"";
- const caseType=caseEl?.value||"";
+ const modelEl=fromDetail?document.getElementById("detailModel"):document.getElementById("model-"+String(id));
+ const caseEl=fromDetail?document.getElementById("detailCase"):document.getElementById("case-"+String(id));
+ const model=modelEl?.value||"",caseType=caseEl?.value||"";
  if(productModels(p).length&&!model){toast("Please choose one phone model.");modelEl?.focus();return}
  if(productCases(p).length&&!caseType){toast("Please choose one case type.");caseEl?.focus();return}
  const key=[String(id),model,caseType].join("|");
  const item=cart.find(x=>x.key===key);
  if(item)item.qty+=1;
- else cart.push({key,id:String(id),name:p.name,price:Number(p.price),model,caseType,qty:1,image:productImages(p)[0]?.url||""});
- saveCart();update();toast("Added to bag");openCart();
+ else cart.push({key,id:String(id),name:p.name,price:salePrice(p.price),model,caseType,qty:1,image:productImages(p)[0]?.url||""});
+ saveCart();update();toast("Added to bag");closeProductDetail();openCart();
 }
 function update(){
  const n=cart.reduce((s,x)=>s+Number(x.qty||0),0);
@@ -434,71 +425,5 @@ function beginPaymentNotice(){
 function openCart(){document.getElementById("overlay").classList.add("open");document.getElementById("cart").classList.add("open")}
 function closeCart(){document.getElementById("overlay").classList.remove("open");document.getElementById("cart").classList.remove("open")}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),2500)}
-document.getElementById("year").textContent=new Date().getFullYear();updateWishCount();update();loadProducts();loadShippingRates();
-const infoPages = {
- shipping: {
-  eyebrow:"Delivery information", title:"Shipping information",
-  html:`<p>Approximate shipping prices and delivery times by region are shown below. Your exact shipping price is calculated in your bag after you select your country.</p>
-   <div class="shipping-table-wrap"><table class="shipping-table"><thead><tr><th>Destination</th><th>Approx. shipping price</th><th>Estimated delivery</th></tr></thead><tbody id="publicShippingRows"><tr><td colspan="3">Loading regional shipping information…</td></tr></tbody></table></div>
-   <p>These prices and delivery times are estimates for guidance only. The exact shipping price for an eligible destination is shown in your bag after you select your country.</p>`
- },
- returns: {
-  eyebrow:"Customer care", title:"Returns & refunds",
-  html:`<p>We want you to be happy with your PhoneCaseArt purchase. If there is a problem with your order, please contact us with your order number and a clear description of the issue.</p>
-   <h3>Changed your mind?</h3><p>For eligible online purchases in the European Union, consumers generally have a 14-day withdrawal period from delivery. Certain exceptions may apply, including goods made to the consumer’s specifications or clearly personalised.</p>
-   <h3>Damaged, faulty or incorrect items</h3><p>If your item arrives damaged, faulty or different from what you ordered, contact us as soon as possible and include photographs where helpful. We will review the issue and explain the next steps.</p>
-   <h3>Refunds</h3><p>Approved refunds are returned using the original payment method where possible. Any applicable statutory consumer rights remain unaffected.</p>
-   <p class="note">This policy text should be reviewed and completed with the store’s final return address, return procedure and applicable business details before accepting orders.</p>`
- },
- contact: {
-  eyebrow:"We’re here to help", title:"Contact PhoneCaseArt",
-  html:`<p>Need help with a product, an order or delivery? We're always happy to hear from you.</p>
-   <h3>Get in touch</h3>
-   <p>You can contact PhoneCaseArt every day. Whether you have a question about a product, your order or delivery, feel free to send us an email.</p>
-   <p><strong>Email:</strong> <a href="mailto:phonecaseart40@gmail.com">phonecaseart40@gmail.com</a></p>
-   <p>We aim to respond to all enquiries as quickly as possible.</p>
-   <h3>Order support</h3>
-   <p>For questions about an existing order, please include your order number and the email address used at checkout. This will help us assist you faster.</p>`
- },
- faq: {
-  eyebrow:"Helpful answers", title:"Frequently asked questions",
-  html:`<h3>Which phone models are supported?</h3><p>Available phone models are shown on each product page. Please select your exact phone model before ordering.</p>
-   <h3>Which case type should I choose?</h3><p>Each product shows the case types available for that design. Check the product details and select the option that matches your preference.</p>
-   <h3>How much is shipping?</h3><p>Approximate regional prices and delivery estimates are shown in Shipping Information. The exact available rate is calculated after you select your destination in the bag.</p>
-   <h3>How can I ask about an order?</h3><p>Use the contact details in your order confirmation and include your order number.</p>`
- },
- privacy: {
-  eyebrow:"Your information", title:"Privacy policy",
-  html:`<p>PhoneCaseArt should collect only the information needed to operate the store, process orders, provide customer support and meet applicable legal obligations.</p>
-   <h3>Information used</h3><p>This may include your name, email address, shipping address, order details and information you provide when contacting customer support.</p>
-   <h3>How information is used</h3><p>Order and delivery details are used to fulfil purchases, communicate about orders, prevent misuse and comply with legal requirements. Payment details should be processed by the selected payment provider; the store should not store full card details.</p>
-   <h3>Your choices and rights</h3><p>Depending on your location, you may have rights to access, correct or request deletion of personal information, subject to legal retention requirements.</p>
-   <p class="note">Before launch, this policy must be completed with the legal business identity, contact email, payment and analytics providers, retention periods and applicable supervisory authority details.</p>`
- },
- terms: {
-  eyebrow:"Store policies", title:"Terms & conditions",
-  html:`<p>These terms explain the basic conditions for browsing and purchasing from PhoneCaseArt. A purchase contract should be formed only after the store has confirmed the order and payment.</p>
-   <h3>Products and compatibility</h3><p>Please check the product description, phone model and case type carefully before placing an order. Product colours may vary slightly between screens and printed items.</p>
-   <h3>Prices and payment</h3><p>Prices should be displayed in euros unless stated otherwise. Any applicable shipping charges are shown after selecting the destination. Payment is subject to the payment provider’s terms.</p>
-   <h3>Delivery and consumer rights</h3><p>Delivery estimates are indicative. Nothing in these terms limits mandatory consumer rights that apply in your country.</p>
-   <p class="note">This draft must be completed with the seller’s legal name, business address, registration details, governing-law information and final payment and delivery terms before launch.</p>`
- }
-};
-function openInfoPage(key){
- const page=infoPages[key];if(!page)return;
- document.getElementById("infoEyebrow").textContent=page.eyebrow;
- document.getElementById("infoTitle").textContent=page.title;
- document.getElementById("infoContent").innerHTML=page.html;
- const modal=document.getElementById("infoModal");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("info-open");
- if(key==="shipping")loadShippingOverview();
-}
-function closeInfoPage(){
- const modal=document.getElementById("infoModal");if(!modal)return;
- modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("info-open");
-}
-document.querySelectorAll("[data-info]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openInfoPage(link.dataset.info)}));
-document.querySelectorAll("[data-info-close]").forEach(el=>el.addEventListener("click",closeInfoPage));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInfoPage()});
-
-loadShippingOverview();loadPromotion();
+document.getElementById("year").textContent=new Date().getFullYear();updateWishCount();update();loadProducts();loadShippingRates();loadShippingOverview();loadPromotion();
 </script></body></html>
