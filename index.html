@@ -4,6 +4,52 @@
 <meta name="description" content="Distinctive art-inspired phone cases for iPhone and Samsung.">
 <meta name="theme-color" content="#111817"><title>PhoneCaseArt — Cases Made to Stand Out</title>
 <style>
+ /* Premium product card styling */
+.product-card .info h3 {
+  color: #171717;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 9px;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 11px;
+  color: #D99B18;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.product-rating .rating-number {
+  color: #292929;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.product-card .sale-prices strong {
+  color: #9B3434;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.product-card .sale-prices del {
+  color: #777;
+  font-size: 13px;
+}
+
+.product-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.09);
+}
 :root{--ink:#17201f;--muted:#6d7774;--paper:#f7f7f3;--line:#e6e8e2;--gold:#d9b98a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;cursor:pointer}
