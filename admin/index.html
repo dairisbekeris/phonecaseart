@@ -341,5 +341,5 @@ $('overviewForm').onsubmit=async e=>{
  finally{$('overviewSave').disabled=false;}
 };
 
-  api('/api/products?admin=1').then(()=>showApp()).catch(()=>{});
+api('/api/auth').then(()=>showApp()).catch(()=>{}); 
 </script></body></html>
