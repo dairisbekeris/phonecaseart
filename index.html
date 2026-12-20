@@ -4,51 +4,65 @@
 <meta name="description" content="Distinctive art-inspired phone cases for iPhone and Samsung.">
 <meta name="theme-color" content="#111817"><title>PhoneCaseArt — Cases Made to Stand Out</title>
 <style>
- /* Premium product card styling */
+/* Premium product card styling */
+.product-card {
+  background: #fff;
+  border: 1px solid #e5e5df;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
 .product-card .info h3 {
-  color: #171717;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-  margin-bottom: 9px;
+  color: #111 !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.4px;
+  margin-bottom: 10px;
 }
 
 .product-rating {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 5px 0 11px;
-  color: #D99B18;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  gap: 10px;
+  margin: 8px 0 13px;
+}
+
+.product-rating > span:first-child {
+  color: #f2b900 !important;
+  font-size: 23px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 1px rgba(0,0,0,.12);
 }
 
 .product-rating .rating-number {
-  color: #292929;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.product-card .sale-prices strong {
-  color: #9B3434;
-  font-size: 19px;
-  font-weight: 800;
+  color: #222 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
 }
 
 .product-card .sale-prices del {
-  color: #777;
-  font-size: 13px;
+  color: #777 !important;
+  font-size: 14px !important;
 }
 
-.product-card {
-  transition: transform .2s ease, box-shadow .2s ease;
+.product-card .sale-prices strong {
+  color: #a51f32 !important;
+  font-size: 21px !important;
+  font-weight: 900 !important;
+}
+
+.product-card .product-open-hint {
+  color: #17201f !important;
+  font-weight: 800 !important;
+  font-size: 12px;
+  letter-spacing: 1.2px;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(0,0,0,.09);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
 }
 :root{--ink:#17201f;--muted:#6d7774;--paper:#f7f7f3;--line:#e6e8e2;--gold:#d9b98a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
