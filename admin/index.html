@@ -4,6 +4,8 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#17201f;font-family:Arial,sans-serif}.top{background:#111817;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}.top b{font-size:21px}.wrap{max-width:1180px;margin:35px auto;padding:0 20px}.panel{background:white;border:1px solid #e2e5df;padding:25px;margin-bottom:20px}.login{max-width:420px;margin:10vh auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;font-weight:bold;margin:0 0 7px}input,textarea,select{width:100%;padding:12px;border:1px solid #d9ded6;background:white;margin-bottom:14px;font:inherit}textarea{min-height:80px}button{border:0;background:#17201f;color:white;padding:12px 18px;font-weight:bold;cursor:pointer}button.secondary{background:#e8ebe5;color:#17201f}button.danger{background:#8c3c35}.hidden{display:none}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e7e9e4;padding:14px 0}.row img{width:65px;height:75px;object-fit:cover;background:#eee}.rowinfo{flex:1}.row small,.notice{color:#69736e}.actions{display:flex;gap:8px}.notice{font-size:13px;margin-top:12px}.models{border:1px solid #d9ded6;padding:14px;margin-bottom:14px}.model-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.model-tools input{flex:1;min-width:190px;margin:0}.model-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.brand{border:1px solid #e1e5de;padding:12px}.brand-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin-bottom:10px}.brand-head button{padding:6px 9px;font-size:11px}.model-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.model-list label{font-weight:normal;font-size:13px;display:flex;gap:7px;align-items:center;margin:0}.model-list input{width:auto;margin:0}.selected-count{font-size:13px;font-weight:bold;margin-top:10px}.photos{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.photo{position:relative;width:105px;height:120px;border:1px solid #ddd;padding:4px}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;top:3px;right:3px;padding:4px 7px;background:#8c3c35}.photo span{position:absolute;bottom:4px;left:4px;background:#111;color:#fff;font-size:10px;padding:3px 5px}.progress{font-size:13px;color:#52635b;margin:8px 0}.muted{color:#69736e;font-size:13px}@media(max-width:850px){.model-groups{grid-template-columns:1fr 1fr}}@media(max-width:650px){.grid,.model-groups{grid-template-columns:1fr}.row{align-items:flex-start}.actions{flex-direction:column}}
 
 #shippingPanel{margin-top:20px}#shippingPanel h3{margin-top:28px}.shipping-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.shipping-table th,.shipping-table td{text-align:left;padding:10px;border-bottom:1px solid #e7e9e4}.shipping-table th{background:#f4f5f1}.shipping-status{font-weight:bold}.shipping-status.off{color:#8c3c35}.shipping-actions{display:flex;gap:6px;flex-wrap:wrap}.shipping-actions button{padding:7px 10px;font-size:12px}@media(max-width:650px){.shipping-table{font-size:12px}.shipping-table th,.shipping-table td{padding:7px}}
+
+.review-card{border:1px solid #e2e5df;padding:18px;margin:14px 0;background:#fff}.review-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.review-stars{color:#b17b22;letter-spacing:2px;font-size:18px}.review-meta{font-size:13px;color:#69736e;margin:7px 0}.review-text{white-space:pre-wrap;line-height:1.55;margin:12px 0}.review-photo{max-width:180px;max-height:180px;object-fit:contain;border:1px solid #e2e5df;padding:4px}.review-status{display:inline-block;padding:5px 9px;background:#edf0ea;font-size:12px;font-weight:bold}.review-status.pending{background:#fff2d8}.review-status.approved{background:#e2f2e7}.review-status.rejected{background:#f8e6e3}.review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.review-actions button{padding:9px 12px}.review-card textarea{min-height:70px;margin:8px 0}.review-filter{max-width:240px}
 </style></head><body>
 <div class="top"><b>PhoneCaseArt / Admin</b><button id="logout" class="secondary hidden">Sign out</button></div>
 <div class="wrap">
@@ -20,7 +22,14 @@
 </form><p class="notice">Products are saved to Cloudflare D1. Photos are stored in Cloudflare R2. You can select multiple phone models and upload up to 10 photos for each product.</p></div>
 <div class="panel"><h2>Products</h2><div id="list">Loading…</div></div>
 
-<div class="panel" id="promotionPanel">
+<div class="panel" id="reviewsPanel">
+   <h2>Customer Reviews</h2>
+   <p class="notice">Review new customer feedback, approve or reject submissions, and reply publicly. New reviews remain pending until approved.</p>
+   <div class="grid"><div><label for="reviewFilter">Filter reviews</label><select id="reviewFilter" class="review-filter"><option value="all">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div style="display:flex;align-items:end;gap:10px"><button type="button" class="secondary" id="refreshReviews">Refresh reviews</button><span id="reviewSummary" class="notice" role="status"></span></div></div>
+   <div id="reviewsList">Loading customer reviews…</div>
+ </div>
+
+ <div class="panel" id="promotionPanel">
   <h2>Automatic Promotions</h2>
   <p class="notice">Create a sale that automatically applies to all products during the selected dates.</p>
 
@@ -118,7 +127,7 @@ const catalog={
 function renderModels(filter=""){const q=filter.trim().toLowerCase();$('modelGroups').innerHTML=Object.entries(catalog).map(([brand,models])=>{const shown=models.filter(m=>m.toLowerCase().includes(q));if(!shown.length)return "";return `<div class="brand"><div class="brand-head"><span>${brand}</span><button type="button" class="secondary" data-brand="${brand}">Select all</button></div><div class="model-list">${shown.map(m=>`<label><input type="checkbox" name="model" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div></div>`}).join("")||'<p class="muted">No matching models.</p>';document.querySelectorAll('input[name="model"]').forEach(cb=>cb.checked=selectedModels.has(cb.value));$('modelCount').textContent=`${selectedModels.size} models selected`;document.querySelectorAll('[data-brand]').forEach(btn=>btn.onclick=()=>{const brand=btn.dataset.brand;catalog[brand].filter(m=>m.toLowerCase().includes($('modelSearch').value.trim().toLowerCase())).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)})}
 let selectedModels=new Set();$('modelGroups').addEventListener('change',e=>{if(e.target.name==='model'){e.target.checked?selectedModels.add(e.target.value):selectedModels.delete(e.target.value);$('modelCount').textContent=`${selectedModels.size} models selected`}});$('modelSearch').oninput=()=>renderModels($('modelSearch').value);$('clearModels').onclick=()=>{selectedModels.clear();renderModels($('modelSearch').value)};$('selectVisible').onclick=()=>{const q=$('modelSearch').value.trim().toLowerCase();Object.values(catalog).flat().filter(m=>m.toLowerCase().includes(q)).forEach(m=>selectedModels.add(m));renderModels($('modelSearch').value)};renderModels();
 async function api(url,opts={}){const headers=opts.body instanceof FormData?opts.headers:{"Content-Type":"application/json",...(opts.headers||{})};const r=await fetch(url,{...opts,headers});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
-function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();loadShipping();loadPromotion();loadShippingOverview()}
+function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();loadShipping();loadPromotion();loadShippingOverview();loadReviews()}
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent="Signing in…";try{await api('/api/auth',{method:'POST',body:JSON.stringify({password:$('password').value})});showApp()}catch(err){$('loginMsg').textContent=err.message}};
 $('logout').onclick=async()=>{await api('/api/auth',{method:'DELETE'});location.reload()};
 $('images').onchange=()=>{currentFiles=[...$('images').files];if(currentFiles.length+photos.length>10){$('imageStatus').textContent='Maximum 10 photos per product. Remove some photos or choose fewer files.';$('images').value='';currentFiles=[];return}for(const f of currentFiles){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024){$('imageStatus').textContent='Each photo must be JPG, PNG or WebP and no larger than 8 MB.';$('images').value='';currentFiles=[];return}}};
@@ -340,6 +349,49 @@ $('overviewForm').onsubmit=async e=>{
  catch(err){$('overviewMsg').textContent=err.message;}
  finally{$('overviewSave').disabled=false;}
 };
+
+let customerReviews=[];
+function reviewProductName(id){const p=(window.products||[]).find(x=>String(x.id)===String(id));return p?.name||'Product';}
+function renderReviews(){
+ const filter=$('reviewFilter').value;
+ const rows=customerReviews.filter(r=>filter==='all'||r.status===filter);
+ const pending=customerReviews.filter(r=>r.status==='pending').length;
+ $('reviewSummary').textContent=`${customerReviews.length} total · ${pending} pending`;
+ if(!rows.length){$('reviewsList').innerHTML='<p class="muted">No reviews in this filter.</p>';return;}
+ $('reviewsList').innerHTML=rows.map(r=>{
+  const stars='★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))+'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)));
+  const photo=r.image_key?`<p><img class="review-photo" src="/images/${encodeURIComponent(r.image_key)}" alt="Customer review photo" loading="lazy"></p>`:'';
+  const verified=Number(r.verified_purchase)===1?' · Verified purchase':'';
+  const date=r.created_at?new Date(r.created_at).toLocaleString():'Date not available';
+  return `<article class="review-card" data-review-card="${esc(r.id)}">
+   <div class="review-head"><div><b>${esc(r.customer_name||'Customer')}</b><div class="review-meta">${esc(reviewProductName(r.product_id))} · ${esc(date)}${verified}</div><div class="review-stars" aria-label="${Number(r.rating)||0} out of 5 stars">${stars}</div></div><span class="review-status ${esc(r.status||'pending')}">${esc(r.status||'pending')}</span></div>
+   <div class="review-text">${esc(r.review_text||'')}</div>${photo}
+   <div class="review-meta">${esc(r.customer_email||'')}</div>
+   <label for="reply-${esc(r.id)}">Public reply</label><textarea id="reply-${esc(r.id)}" maxlength="2000" placeholder="Write a reply to this customer…">${esc(r.admin_reply||'')}</textarea>
+   <div class="review-actions">
+    <button type="button" data-review-save="${esc(r.id)}">Save reply</button>
+    ${r.status!=='approved'?`<button type="button" class="secondary" data-review-status="approved" data-review-id="${esc(r.id)}">Approve</button>`:''}
+    ${r.status!=='rejected'?`<button type="button" class="danger" data-review-status="rejected" data-review-id="${esc(r.id)}">Reject</button>`:''}
+    ${r.status!=='pending'?`<button type="button" class="secondary" data-review-status="pending" data-review-id="${esc(r.id)}">Move to pending</button>`:''}
+   </div><p class="notice" id="review-msg-${esc(r.id)}" role="status"></p>
+  </article>`;
+ }).join('');
+ document.querySelectorAll('[data-review-save]').forEach(btn=>btn.onclick=()=>updateReview(btn.dataset.reviewSave,{}));
+ document.querySelectorAll('[data-review-status]').forEach(btn=>btn.onclick=()=>updateReview(btn.dataset.reviewId,{status:btn.dataset.reviewStatus}));
+}
+async function loadReviews(){
+ $('reviewsList').textContent='Loading customer reviews…';
+ try{customerReviews=await api('/api/reviews?admin=1');if(!Array.isArray(customerReviews))throw Error('Unexpected reviews response.');renderReviews();}
+ catch(e){$('reviewsList').textContent=`Could not load reviews: ${e.message}`;}
+}
+async function updateReview(id,extra){
+ const msg=$(`review-msg-${id}`);if(msg)msg.textContent='Saving…';
+ const reply=$(`reply-${id}`)?.value||'';
+ try{await api('/api/reviews',{method:'PUT',body:JSON.stringify({id,...extra,reply_text:reply})});if(msg)msg.textContent='Review updated.';await loadReviews();}
+ catch(e){if(msg)msg.textContent=`Could not update review: ${e.message}`;}
+}
+$('reviewFilter').onchange=renderReviews;
+$('refreshReviews').onclick=loadReviews;
 
 api('/api/auth').then(()=>showApp()).catch(()=>{}); 
 </script></body></html>
