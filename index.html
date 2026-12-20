@@ -1,4 +1,5 @@
-```
+
+
 type html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -103,6 +104,33 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 .checkout-actions button{cursor:pointer}
 @media(max-width:620px){.checkout-grid{grid-template-columns:1fr}.checkout-grid .wide{grid-column:auto}.shipping-guide{padding:42px 5%}}
 
+
+.site-footer{background:#111817;color:#fff;padding:58px 5.5% 22px;margin-top:0}
+.site-footer .logo{color:#fff}.site-footer .logo span{color:var(--gold)}
+.site-footer .footgrid{grid-template-columns:2fr 1fr 1fr 1fr;gap:42px}
+.site-footer .footgrid h4{color:#fff;font-size:10px;letter-spacing:1.6px;margin:5px 0 20px}
+.site-footer .footgrid p,.site-footer .footgrid a{color:#c0c9c4;font-size:12px;line-height:1.9}
+.site-footer .footgrid a:hover{color:var(--gold)}
+.site-footer .footer-about p{max-width:330px;margin:18px 0 12px}
+.site-footer .footer-about-link{color:var(--gold)!important}
+.site-footer .copyright{border-color:#ffffff26;color:#9da9a3}
+.info-modal{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:22px}
+.info-modal.open{display:flex}
+.info-backdrop{position:absolute;inset:0;background:#07100ee0;backdrop-filter:blur(4px)}
+.info-dialog{position:relative;width:min(820px,100%);max-height:min(86vh,900px);overflow:auto;background:#fff;padding:clamp(26px,5vw,54px);box-shadow:0 24px 80px #0005}
+.info-close{position:absolute;right:18px;top:14px;border:0;background:#f1f2ed;color:#17201f;width:38px;height:38px;font-size:26px;line-height:1}
+.info-dialog h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;margin:12px 45px 22px 0}
+.info-content{color:#5f6965;font-size:14px;line-height:1.8}
+.info-content h3{color:#17201f;font-size:17px;margin:24px 0 8px}
+.info-content p{margin:0 0 14px}
+.info-content ul{padding-left:20px}
+.info-content .shipping-table-wrap{overflow-x:auto;margin:22px 0}
+.info-content .shipping-table{width:100%;border-collapse:collapse;font-size:13px}
+.info-content .shipping-table th,.info-content .shipping-table td{text-align:left;padding:13px 12px;border-bottom:1px solid #e6e8e2}
+.info-content .shipping-table th{background:#f4f5f1;color:#17201f;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+body.info-open{overflow:hidden}
+@media(max-width:800px){.site-footer .footgrid{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:520px){.site-footer .footgrid{grid-template-columns:1fr;gap:20px}.info-modal{padding:10px}.info-dialog{max-height:92vh;padding:28px 20px}.info-dialog h2{font-size:30px}}
 </style></head>
 <body>
 <div class="announcement">Free shipping on selected orders · Discover your style</div>
@@ -122,15 +150,39 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 <section class="content" id="shop" style="padding-top:20px"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Find your new favourite</h2></div><p class="muted">Fresh looks for everyday life.</p></div>
 <div class="toolbar"><div class="filters"><button class="filter active" data-f="All" onclick="filterBy('All')">All designs</button><button class="filter" data-f="Retro" onclick="filterBy('Retro')">Retro</button><button class="filter" data-f="Nature" onclick="filterBy('Nature')">Nature</button><button class="filter" data-f="Abstract" onclick="filterBy('Abstract')">Abstract</button><button class="filter" data-f="Minimal" onclick="filterBy('Minimal')">Minimal</button></div><div class="search"><select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
 <div class="products" id="products"><p class="muted">Loading the latest designs…</p></div><p class="muted" id="catalogStatus">Showing products published in the PhoneCaseArt admin panel.</p></section>
-<section class="about-story" id="about"><div class="about-intro"><div class="eyebrow">A little about us</div><h2>More than protection.<br>A little piece of you.</h2><p>PhoneCaseArt is a home for expressive phone case designs. We bring together art, colour and ideas from different styles to help you choose a case that feels personal — whether you love bold retro looks, nature-inspired details or clean minimal design.</p><a href="#shop" class="btn">Find your design</a></div><div class="about-values"><article><span>01</span><h3>Design first</h3><p>Distinctive artwork and carefully considered details make every design feel special.</p></article><article><span>02</span><h3>Your phone, your fit</h3><p>Choose your phone model and case type from the options available on each product.</p></article><article><span>03</span><h3>Made to express you</h3><p>Explore different collections and find the style that matches your everyday.</p></article></div></section>
-<section class="newsletter"><h2>A little inspiration in your inbox.</h2><p>Be first to hear about new designs and special offers.</p><form onsubmit="event.preventDefault();toast('Newsletter signup is a demo. Connect an email service to activate it.');"><input type="email" placeholder="Your email address" required><button>Sign me up</button></form></section></main>
-<section class="shipping-guide" id="shipping">
- <div class="eyebrow">Delivery information</div><h2>Shipping information</h2>
- <p>Available destinations, shipping prices and estimated delivery times are shown below. The price shown at checkout is based on the destination selected and the rates currently configured by PhoneCaseArt.</p>
- <div class="shipping-table-wrap"><table class="shipping-table"><thead><tr><th>Destination</th><th>Shipping price</th><th>Estimated delivery</th></tr></thead><tbody id="publicShippingRows"><tr><td colspan="3">Loading shipping destinations…</td></tr></tbody></table></div>
- <p class="note">Delivery estimates are indicative and may vary by destination and fulfilment conditions. The final shipping price is shown in your bag after you select your country.</p>
-</section>
-<footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
+<section class="about-story" id="about"><div class="about-intro"><div class="eyebrow">A little about us</div><h2>More than protection.<br>A little piece of you.</h2><p>PhoneCaseArt is a home for expressive phone case designs. We bring together art, colour and ideas from different styles to help you choose a case that feels personal — whether you love bold retro looks, nature-inspired details or clean minimal design.</p><a href="#shop" class="btn">Find your design</a></div><div class="about-values"><article><span>01</span><h3>Design first</h3><p>Distinctive artwork and carefully considered details make every design feel special.</p></article><article><span>02</span><h3>Your phone, your fit</h3><p>Choose your phone model and case type from the options available on each product.</p></article><article><span>03</span><h3>Made to express you</h3><p>Explore different collections and find the style that matches your everyday.</p></article></div></section></main>
+<footer class="site-footer">
+ <div class="footgrid">
+  <div class="footer-about">
+   <a class="logo" href="#home">PhoneCase<span>Art</span></a>
+   <p>Distinctive phone case designs made for everyday self-expression. Find a design that feels like you.</p>
+   <a class="footer-about-link" href="#about">Discover our story →</a>
+  </div>
+  <div><h4>Explore</h4>
+   <a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a>
+  </div>
+  <div><h4>Customer care</h4>
+   <a href="#" data-info="shipping">Shipping information</a>
+   <a href="#" data-info="returns">Returns &amp; refunds</a>
+   <a href="#" data-info="contact">Contact us</a>
+  </div>
+  <div><h4>Information</h4>
+   <a href="#" data-info="faq">FAQ</a>
+   <a href="#" data-info="privacy">Privacy policy</a>
+   <a href="#" data-info="terms">Terms &amp; conditions</a>
+  </div>
+ </div>
+ <div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div>
+</footer>
+<div class="info-modal" id="infoModal" aria-hidden="true">
+ <div class="info-backdrop" data-info-close></div>
+ <section class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <button class="info-close" type="button" aria-label="Close information" data-info-close>×</button>
+  <div class="eyebrow" id="infoEyebrow">PhoneCaseArt information</div>
+  <h2 id="infoTitle">Information</h2>
+  <div class="info-content" id="infoContent"></div>
+ </section>
+</div>
 <div class="gallery-modal" id="galleryModal" onclick="if(event.target===this)closeGallery()">
  <div class="gallery-box">
   <button class="gallery-close" type="button" aria-label="Close photos" onclick="closeGallery()">×</button>
@@ -316,6 +368,17 @@ function changeQty(key,delta){
 }
 function removeItem(key){cart=cart.filter(x=>x.key!==key);saveCart();update()}
 
+
+async function loadShippingOverview(){
+ const rows=document.getElementById("publicShippingRows");if(!rows)return;
+ try{
+  const response=await fetch("/api/shipping-overview",{headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("Regional overview unavailable");
+  const regions=await response.json();
+  rows.innerHTML=Array.isArray(regions)&&regions.length?regions.filter(r=>r.active).map(r=>`<tr><td>${esc(r.region_name)}</td><td>${money(r.min_price_eur)}–${money(r.max_price_eur)}</td><td>${Number(r.min_delivery_days)}–${Number(r.max_delivery_days)} days</td></tr>`).join(""):'<tr><td colspan="3">Shipping information will be added soon.</td></tr>';
+ }catch(e){rows.innerHTML='<tr><td colspan="3">Shipping information is temporarily unavailable. Please try again later.</td></tr>';}
+}
+
 async function loadShippingRates(){
  const rows=document.getElementById("publicShippingRows");
  try{
@@ -324,7 +387,6 @@ async function loadShippingRates(){
   const result=await response.json();shippingRates=Array.isArray(result)?result.filter(x=>x&&x.active):[];
   const select=document.getElementById("checkoutCountry");
   if(select){const previous=select.value;select.innerHTML='<option value="">Choose your country</option>'+shippingRates.map(r=>`<option value="${esc(r.country_code)}">${esc(r.country_name)}</option>`).join("");if(shippingRates.some(r=>r.country_code===previous))select.value=previous;}
-  if(rows)rows.innerHTML=shippingRates.length?shippingRates.map(r=>{const days=r.min_delivery_days==null&&r.max_delivery_days==null?"To be confirmed":r.min_delivery_days==null?`Up to ${r.max_delivery_days} days`:r.max_delivery_days==null?`From ${r.min_delivery_days} days`:`${r.min_delivery_days}–${r.max_delivery_days} days`;return `<tr><td>${esc(r.country_name)}</td><td>${money(r.price_eur)}</td><td>${esc(days)}</td></tr>`}).join(""):'<tr><td colspan="3">Shipping destinations will be added soon.</td></tr>';
   update();
  }catch(error){if(rows)rows.innerHTML='<tr><td colspan="3">Shipping information is temporarily unavailable. Please try again later.</td></tr>';}
 }
@@ -348,6 +410,67 @@ function beginPaymentNotice(){
 function openCart(){document.getElementById("overlay").classList.add("open");document.getElementById("cart").classList.add("open")}
 function closeCart(){document.getElementById("overlay").classList.remove("open");document.getElementById("cart").classList.remove("open")}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),2500)}
-document.getElementById("year").textContent=new Date().getFullYear();updateWishCount();update();loadProducts();loadShippingRates();loadPromotion();
+document.getElementById("year").textContent=new Date().getFullYear();updateWishCount();update();loadProducts();loadShippingRates();
+const infoPages = {
+ shipping: {
+  eyebrow:"Delivery information", title:"Shipping information",
+  html:`<p>Approximate shipping prices and delivery times by region are shown below. Your exact shipping price is calculated in your bag after you select your country.</p>
+   <div class="shipping-table-wrap"><table class="shipping-table"><thead><tr><th>Destination</th><th>Approx. shipping price</th><th>Estimated delivery</th></tr></thead><tbody id="publicShippingRows"><tr><td colspan="3">Loading regional shipping information…</td></tr></tbody></table></div>
+   <p>These prices and delivery times are estimates for guidance only. The exact shipping price for an eligible destination is shown in your bag after you select your country.</p>`
+ },
+ returns: {
+  eyebrow:"Customer care", title:"Returns & refunds",
+  html:`<p>We want you to be happy with your PhoneCaseArt purchase. If there is a problem with your order, please contact us with your order number and a clear description of the issue.</p>
+   <h3>Changed your mind?</h3><p>For eligible online purchases in the European Union, consumers generally have a 14-day withdrawal period from delivery. Certain exceptions may apply, including goods made to the consumer’s specifications or clearly personalised.</p>
+   <h3>Damaged, faulty or incorrect items</h3><p>If your item arrives damaged, faulty or different from what you ordered, contact us as soon as possible and include photographs where helpful. We will review the issue and explain the next steps.</p>
+   <h3>Refunds</h3><p>Approved refunds are returned using the original payment method where possible. Any applicable statutory consumer rights remain unaffected.</p>
+   <p class="note">This policy text should be reviewed and completed with the store’s final return address, return procedure and applicable business details before accepting orders.</p>`
+ },
+ contact: {
+  eyebrow:"We’re here to help", title:"Contact PhoneCaseArt",
+  html:`<p>Need help with a product, an order or delivery? We’ll be happy to help.</p>
+   <h3>Order support</h3><p>When contacting us about an order, please include your order number, the email used at checkout and a short description of the question.</p>
+   <h3>Contact details</h3><p>Please use the customer-support email address shown in your order confirmation. A direct store contact email can be added here once it has been confirmed.</p>`
+ },
+ faq: {
+  eyebrow:"Helpful answers", title:"Frequently asked questions",
+  html:`<h3>Which phone models are supported?</h3><p>Available phone models are shown on each product page. Please select your exact phone model before ordering.</p>
+   <h3>Which case type should I choose?</h3><p>Each product shows the case types available for that design. Check the product details and select the option that matches your preference.</p>
+   <h3>How much is shipping?</h3><p>Approximate regional prices and delivery estimates are shown in Shipping Information. The exact available rate is calculated after you select your destination in the bag.</p>
+   <h3>How can I ask about an order?</h3><p>Use the contact details in your order confirmation and include your order number.</p>`
+ },
+ privacy: {
+  eyebrow:"Your information", title:"Privacy policy",
+  html:`<p>PhoneCaseArt should collect only the information needed to operate the store, process orders, provide customer support and meet applicable legal obligations.</p>
+   <h3>Information used</h3><p>This may include your name, email address, shipping address, order details and information you provide when contacting customer support.</p>
+   <h3>How information is used</h3><p>Order and delivery details are used to fulfil purchases, communicate about orders, prevent misuse and comply with legal requirements. Payment details should be processed by the selected payment provider; the store should not store full card details.</p>
+   <h3>Your choices and rights</h3><p>Depending on your location, you may have rights to access, correct or request deletion of personal information, subject to legal retention requirements.</p>
+   <p class="note">Before launch, this policy must be completed with the legal business identity, contact email, payment and analytics providers, retention periods and applicable supervisory authority details.</p>`
+ },
+ terms: {
+  eyebrow:"Store policies", title:"Terms & conditions",
+  html:`<p>These terms explain the basic conditions for browsing and purchasing from PhoneCaseArt. A purchase contract should be formed only after the store has confirmed the order and payment.</p>
+   <h3>Products and compatibility</h3><p>Please check the product description, phone model and case type carefully before placing an order. Product colours may vary slightly between screens and printed items.</p>
+   <h3>Prices and payment</h3><p>Prices should be displayed in euros unless stated otherwise. Any applicable shipping charges are shown after selecting the destination. Payment is subject to the payment provider’s terms.</p>
+   <h3>Delivery and consumer rights</h3><p>Delivery estimates are indicative. Nothing in these terms limits mandatory consumer rights that apply in your country.</p>
+   <p class="note">This draft must be completed with the seller’s legal name, business address, registration details, governing-law information and final payment and delivery terms before launch.</p>`
+ }
+};
+function openInfoPage(key){
+ const page=infoPages[key];if(!page)return;
+ document.getElementById("infoEyebrow").textContent=page.eyebrow;
+ document.getElementById("infoTitle").textContent=page.title;
+ document.getElementById("infoContent").innerHTML=page.html;
+ const modal=document.getElementById("infoModal");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("info-open");
+ if(key==="shipping")loadShippingOverview();
+}
+function closeInfoPage(){
+ const modal=document.getElementById("infoModal");if(!modal)return;
+ modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("info-open");
+}
+document.querySelectorAll("[data-info]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openInfoPage(link.dataset.info)}));
+document.querySelectorAll("[data-info-close]").forEach(el=>el.addEventListener("click",closeInfoPage));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInfoPage()});
+
+loadShippingOverview();loadPromotion();
 </script></body></html>
-```
