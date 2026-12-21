@@ -201,6 +201,40 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
   letter-spacing: .7px !important;
   font-weight: 800 !important;
 }
+/* Show shipping information only when its footer link is clicked */
+#shipping {
+  display: none;
+}
+
+#shipping:target {
+  display: block;
+}
+.shipping-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.65);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.shipping-modal.open {
+  display: flex;
+}
+
+.shipping-modal .shipping-guide {
+  display: block;
+  background: #fff;
+  width: min(900px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 10px;
+  position: relative;
+  margin: 0;
+}
 </style></head>
 <body>
 <div class="announcement">Free shipping on selected orders · Discover your style</div>
@@ -222,13 +256,33 @@ footer{background:white;padding:45px 5.5% 22px}.footgrid{max-width:1380px;margin
 <div class="products" id="products"><p class="muted">Loading the latest designs…</p></div><p class="muted" id="catalogStatus">Showing products published in the PhoneCaseArt admin panel.</p></section>
 <section class="about-story" id="about"><div class="about-intro"><div class="eyebrow">A little about us</div><h2>More than protection.<br>A little piece of you.</h2><p>PhoneCaseArt is a home for expressive phone case designs. We bring together art, colour and ideas from different styles to help you choose a case that feels personal — whether you love bold retro looks, nature-inspired details or clean minimal design.</p><a href="#shop" class="btn">Find your design</a></div><div class="about-values"><article><span>01</span><h3>Design first</h3><p>Distinctive artwork and carefully considered details make every design feel special.</p></article><article><span>02</span><h3>Your phone, your fit</h3><p>Choose your phone model and case type from the options available on each product.</p></article><article><span>03</span><h3>Made to express you</h3><p>Explore different collections and find the style that matches your everyday.</p></article></div></section>
 </main>
-<section class="shipping-guide" id="shipping">
+<div class="shipping-modal" id="shippingModal" onclick="if(event.target===this)closeShippingInfo()">
+<section class="shipping-guide">
+  <button type="button" onclick="closeShippingInfo()" aria-label="Close shipping information" style="float:right;font-size:28px;background:none;border:0;cursor:pointer;">×</button>
  <div class="eyebrow">Delivery information</div><h2>Shipping information</h2>
  <p>Approximate shipping prices and delivery times by region. Your exact shipping price is calculated in your bag after you select your country.</p>
  <div class="shipping-table-wrap"><table class="shipping-table"><thead><tr><th>Destination</th><th>Approx. shipping price</th><th>Estimated delivery</th></tr></thead><tbody id="publicShippingRows"><tr><td colspan="3">Loading shipping destinations…</td></tr></tbody></table></div>
  <p class="note">These prices are approximate. The exact shipping price for your country is shown in your bag at checkout.</p>
 </section>
-<footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping">Shipping information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
+</div>
+<script>
+function openShippingInfo() {
+  document.getElementById('shippingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeShippingInfo() {
+  document.getElementById('shippingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeShippingInfo();
+  }
+});
+</script>
+  <footer><div class="footgrid"><div><a class="logo" href="#home">PhoneCase<span>Art</span></a><p>Distinctive phone case designs for people who like to stand out. Find a design that feels like you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>Customer care</h4><a href="#shipping" <a href="#" onclick="openShippingInfo(); return false;">Shipping Information</a><a href="#returns">Returns & refunds</a><a href="#contact">Contact us</a></div><div><h4>Information</h4><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms & conditions</a></div></div><div class="copyright">© <span id="year"></span> PhoneCaseArt. All rights reserved.</div></footer>
 <div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetail()" aria-hidden="true">
  <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
   <button class="detail-close" type="button" aria-label="Close product details" onclick="closeProductDetail()">×</button>
