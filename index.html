@@ -319,6 +319,7 @@ document.addEventListener('keydown', function(event) {
   <label>Full name<input id="checkoutName" autocomplete="name" placeholder="Full name"></label>
   <label>Email address<input id="checkoutEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
   <label class="wide">Country<select id="checkoutCountry"><option value="">Choose your country</option></select></label>
+  <label class="wide" id="shippingMethodField" hidden>Shipping method<select id="shippingMethod"></select></label>
   <label class="wide">Street address<input id="checkoutAddress" autocomplete="street-address" placeholder="Street and house number"></label>
   <label>City<input id="checkoutCity" autocomplete="address-level2" placeholder="City"></label>
   <label>Postal code<input id="checkoutPostal" autocomplete="postal-code" placeholder="Postal code"></label>
@@ -568,13 +569,27 @@ function toggleCheckout(force){const box=document.getElementById("checkoutBox");
 function updateShippingQuote(){
  const code=document.getElementById("checkoutCountry").value;
  const quote=document.getElementById("shippingQuote");const button=document.getElementById("checkoutContinue");
- selectedShippingRate=shippingRates.find(r=>r.country_code===code)||null;
+ const country=shippingRates.find(r=>r.country_code===code)||null;
+ const field=document.getElementById("shippingMethodField"),method=document.getElementById("shippingMethod");
+ field.hidden=!country?.has_options;
+ if(country?.has_options){
+  if(method.dataset.country!==code){
+   method.dataset.country=code;
+   method.innerHTML='<option value="">Choose a shipping method</option>'+(country.options||[]).map(o=>`<option value="${esc(o.option_code)}">${esc(o.label)} · ${money(o.price_eur)} · ${Number(o.min_days)}–${Number(o.max_days)} days</option>`).join("");
+  }
+  const option=(country.options||[]).find(o=>o.option_code===method.value);
+  selectedShippingRate=option?{...country,price_eur:option.price_eur,min_delivery_days:option.min_days,max_delivery_days:option.max_days}:null;
+  if(!option){quote.textContent=country.options?.length?"Choose a shipping method to calculate shipping.":"No shipping methods are currently available.";button.disabled=true;update();return;}
+ }else{
+  method.dataset.country="";method.value="";selectedShippingRate=country;
+ }
  if(!code){quote.textContent="Choose a country to calculate shipping.";quote.classList.remove("error");button.disabled=true;update();return;}
  if(!selectedShippingRate){quote.textContent="Shipping is not currently available for this destination. Please contact us before ordering.";quote.classList.add("error");button.disabled=true;update();return;}
  const r=selectedShippingRate;const days=r.min_delivery_days==null&&r.max_delivery_days==null?"Delivery estimate to be confirmed":r.min_delivery_days==null?`Up to ${r.max_delivery_days} days`:r.max_delivery_days==null?`From ${r.min_delivery_days} days`:`Estimated delivery: ${r.min_delivery_days}–${r.max_delivery_days} days`;
  quote.textContent=`Shipping to ${r.country_name}: ${money(r.price_eur)}. ${days}.`;quote.classList.remove("error");button.disabled=cart.length===0;update();
 }
 document.getElementById("checkoutCountry").addEventListener("change",updateShippingQuote);
+document.getElementById("shippingMethod").addEventListener("change",updateShippingQuote);
 function beginPaymentNotice(){
  const required=["checkoutName","checkoutEmail","checkoutCountry","checkoutAddress","checkoutCity","checkoutPostal"];
  for(const id of required){const el=document.getElementById(id);if(!el.value.trim()){el.focus();toast("Please complete your delivery details.");return;}}
