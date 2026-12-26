@@ -1,4 +1,5 @@
 import { requireAdmin, json } from "../_shared.js";
+import { loadShippingOptions } from "../_shipping-options.js";
 
 function cleanRate(row) {
   return {
@@ -27,7 +28,12 @@ export async function onRequestGet({ request, env }) {
       : "SELECT * FROM shipping_rates WHERE active=1 ORDER BY country_name COLLATE NOCASE";
 
     const { results = [] } = await env.DB.prepare(query).all();
-    return json(results.map(cleanRate));
+    const options = await loadShippingOptions(env.DB);
+    return json(results.map(row => ({
+      ...cleanRate(row),
+      options: options.filter(option => option.country_code === row.country_code && (isAdmin || Number(option.active) === 1)),
+      has_options: options.some(option => option.country_code === row.country_code)
+    })));
   } catch (error) {
     return json({ error: "Could not load shipping rates." }, 500);
   }
