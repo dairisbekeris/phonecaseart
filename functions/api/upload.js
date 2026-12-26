@@ -2,6 +2,7 @@ import {requireAdmin, json} from "../_shared.js";
 export async function onRequestPost({request,env}) {
   if (!await requireAdmin(request,env)) return json({error:"Unauthorized."},401);
   if (!env.IMAGES) return json({error:"Image storage is not configured."},503);
+  const base = (env.PUBLIC_IMAGE_BASE_URL||"/images").replace(/\/$/,"");
   const form = await request.formData();
   const file = form.get("image");
   if (!(file instanceof File)) return json({error:"Choose an image file."},400);
@@ -10,7 +11,5 @@ export async function onRequestPost({request,env}) {
   const ext = file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
   const key = `${crypto.randomUUID()}.${ext}`;
   await env.IMAGES.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
-  const base = (env.PUBLIC_IMAGE_BASE_URL||"").replace(/\/$/,"");
-  if (!base) return json({error:"Set PUBLIC_IMAGE_BASE_URL to your public R2/custom-domain base URL."},503);
   return json({key,url:`${base}/${key}`});
 }

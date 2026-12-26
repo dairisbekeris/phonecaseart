@@ -36,5 +36,22 @@ export function cookie(value, maxAge=28800) {
   return `pca_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${maxAge}`;
 }
 export function cleanProduct(row) {
-  return {...row, device_models: JSON.parse(row.device_models || "[]"), case_types: JSON.parse(row.case_types || "[]"), active: !!row.active};
+  const parseArray = value => {
+    if (Array.isArray(value)) return value;
+    if (typeof value !== "string" || !value) return [];
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
+  return {
+    ...row,
+    images: parseArray(row.images),
+    device_models: parseArray(row.device_models),
+    case_types: parseArray(row.case_types),
+    active: !!row.active
+  };
 }

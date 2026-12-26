@@ -129,3 +129,21 @@ export async function onRequestPut({ request, env }) {
 
   return json({ ok: true });
 }
+
+export async function onRequestDelete({ request, env }) {
+  if (!(await requireAdmin(request, env))) return json({ error: "Unauthorized." }, 401);
+  if (!env.DB) return json({ error: "Database unavailable." }, 503);
+  let p;
+  try { p = await request.json(); } catch { return json({ error: "Invalid JSON." }, 400); }
+  if (typeof p?.id !== "string" || !p.id.trim()) return json({ error: "Missing review ID." }, 400);
+  try {
+    const result = await env.DB.batch([
+      env.DB.prepare("DELETE FROM review_replies WHERE review_id=?").bind(p.id),
+      env.DB.prepare("DELETE FROM customer_reviews WHERE id=?").bind(p.id)
+    ]);
+    if (!result[1].meta?.changes) return json({ error: "Review not found." }, 404);
+    return json({ ok: true });
+  } catch {
+    return json({ error: "Could not delete review." }, 500);
+  }
+}
